@@ -140,7 +140,7 @@ body:has(#b7:checked) .p7, body:has(#b8:checked) .p8, body:has(#b9:checked) .p9 
 .fermer:hover { background: rgb(255 255 255 / .12); }
 
 /* ---------- Parcours ---------- */
-#parcours h2 { line-height: 1.06; } /* place pour les accents de « À la scène » */
+#parcours h2, #questions h2 { line-height: 1.06; } /* place pour les accents : « À la scène », « Répond » */
 .etapes { margin-top: clamp(32px, 5vw, 72px); }
 .etape { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(320px, 1fr); gap: 24px 48px; align-items: center; padding: clamp(28px, 3.5vw, 52px) 0; border-top: 1px solid var(--ligne); }
 .etape > .affiche { font-size: clamp(4.5rem, 11vw, 10.5rem); }
@@ -210,7 +210,7 @@ details[open] summary .icone { rotate: 45deg; }
 details p { color: var(--gris); max-width: 62ch; padding-bottom: 24px; }
 
 /* ---------- Final et pied de page ---------- */
-.final { position: relative; isolation: isolate; overflow: hidden; margin-top: var(--espace); min-height: min(88svh, 860px); display: grid; place-content: end center; justify-items: center; text-align: center; padding: 120px var(--marge) clamp(48px, 7vw, 96px); background: #2a1603; }
+.final { position: relative; isolation: isolate; overflow: clip; margin-top: var(--espace); min-height: min(88svh, 860px); display: grid; place-content: end center; justify-items: center; text-align: center; padding: 120px var(--marge) clamp(48px, 7vw, 96px); background: #2a1603; }
 .final > img { position: absolute; inset: 0; z-index: -2; object-position: 50% 42%; }
 .final::after { content: ""; position: absolute; inset: 25% 0 0; z-index: -1; background: linear-gradient(transparent, rgb(13 11 10 / .78) 60%, var(--noir)); }
 .final h2 { font-size: clamp(4rem, 13vw, 12rem); }
@@ -271,6 +271,8 @@ details p { color: var(--gris); max-width: 62ch; padding-bottom: 24px; }
   .actions, .actions .btn { width: 100%; }
   .nav-fin .lien { display: none; }
   .beats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+  #beats .beat:nth-child(odd):last-child { grid-column: 1 / -1; }
+  #beats .beat:nth-child(odd):last-child .pochette { aspect-ratio: 16 / 10; }
   .beat-infos { display: block; padding-top: 10px; }
   .beat-infos h3 { font-size: 1.05rem; }
   .beat-infos .prix { text-align: left; margin-top: 4px; font-size: 1rem; }
@@ -293,6 +295,90 @@ details p { color: var(--gris); max-width: 62ch; padding-bottom: 24px; }
   .pied { grid-template-columns: 1fr 1fr; }
   .pied > div:first-child { grid-column: 1 / -1; }
 }
+
+/* ---------- Animations : tout tombe sur un tempo de 120 BPM ---------- */
+main { overflow-x: clip; } /* le zoom des titres ne doit pas élargir la page */
+.ligne-titre { display: block; width: fit-content; }
+.final .ligne-titre { margin-inline: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --temps: .5s; }
+
+  /* Accueil : « Sors » claque dans le noir, la lumière s'allume, « de l'ombre » se peint */
+  .heros h1 span { width: fit-content; transform-origin: 0 100%; }
+  .heros h1 span:first-child { animation: claque .35s var(--sortie) calc(var(--temps) * .5) backwards; }
+  .heros h1 span + span { animation: peint .5s var(--sortie) calc(var(--temps) * 2) backwards; }
+  .heros-photo { animation: lumiere .8s linear calc(var(--temps) * 1.5) backwards; }
+  .heros-photo img { animation: avance-photo 6s var(--sortie) calc(var(--temps) * 1.5) backwards; transform-origin: 55% 25%; }
+  .heros-bas .intro { animation: monte .4s var(--sortie) calc(var(--temps) * 2.5) backwards; }
+  .heros-bas .actions { animation: monte .4s var(--sortie) calc(var(--temps) * 3) backwards; }
+
+  /* Titres : liés au défilement. Sans prise en charge, ils s'affichent normalement. */
+  @supports (animation-timeline: view()) {
+    .ligne-titre { transform-origin: 0 100%; animation: claque linear both; animation-timeline: view(); animation-range: entry 20% cover 22%; }
+    .ligne-titre + .ligne-titre { animation-name: peint; animation-range: entry 60% cover 30%; }
+    .final .ligne-titre { transform-origin: 50% 100%; }
+
+    /* Entrées simples. --d retarde les voisins d'une même rangée. */
+    .beat, .role, .etape > div, .etape > .mini, .equipe li, .final p, .final .actions { animation: arrive linear both; animation-timeline: view(); animation-range: entry var(--d, 0%) cover calc(15% + var(--d, 0%)); }
+    .role { animation-name: leve; }
+    .top li { animation-name: grimpe; }
+
+    /* Cartes : l'étiquette se colle une fois la photo en place.
+       Minuteries nommées : .pochette masque ce qui dépasse, view() y serait sans effet. */
+    .beat { view-timeline: --carte; }
+    .sticker { animation: colle linear both; animation-timeline: --carte; animation-range: cover calc(14% + var(--d, 0%)) cover calc(26% + var(--d, 0%)); }
+
+    /* Beatmakers : balayage orange, puis le ticket s'imprime jusqu'au montant */
+    .aplat.orange { animation: balaie linear both; animation-timeline: view(); animation-range: cover 0% cover 24%; }
+    .ticket { view-timeline: --ticket; }
+    .orange .ticket { animation: imprime linear both; animation-timeline: --ticket; animation-range: entry 10% cover 34%; }
+    .ticket .gagne dd { transform-origin: 100% 100%; animation: claque linear both; animation-timeline: --ticket; animation-range: cover 30% cover 42%; }
+    .clair .ticket { animation: pose linear both; animation-timeline: --ticket; animation-range: entry 0% cover 28%; }
+
+    /* Parcours et studio : les grands mots se peignent */
+    .etape > .affiche, .services .affiche { animation: peint linear both; animation-timeline: view(); animation-range: entry 30% cover 24%; }
+    .services .affiche { justify-self: start; animation-range: entry 20% cover 18%; }
+    .etape .mini { view-timeline: --mini; }
+    .etape .onde::after { animation: lit linear both; animation-timeline: --mini; animation-range: cover 15% cover 55%; }
+
+    /* Final : les projecteurs s'allument */
+    .final > img { animation: projecteurs linear both; animation-timeline: view(); animation-range: cover 12% cover 42%; }
+  }
+
+  /* Morceau choisi : le bouton bat la mesure, l'onde défile. Fermer le lecteur arrête tout. */
+  .pochette:has(:checked) .jouer { animation: bat var(--temps) ease-in-out infinite alternate; }
+  .lecteur .onde { animation: defile 3s linear infinite; }
+
+  .filtres label, .fermer, .jouer { transition: background .15s, color .15s, transform .2s var(--sortie), scale .12s var(--sortie); }
+  .filtres label:active, .fermer:active, .jouer:active { scale: .96; }
+
+  /* Questions : la réponse se déplie */
+  @supports selector(::details-content) {
+    details { interpolate-size: allow-keywords; }
+    details::details-content { height: 0; overflow: clip; transition: height .3s var(--sortie), content-visibility .3s allow-discrete; }
+    details[open]::details-content { height: auto; }
+  }
+}
+@media (min-width: 641px) { .beat:nth-child(3n + 2) { --d: 5%; } .beat:nth-child(3n) { --d: 10%; } }
+@media (max-width: 640px) { .beat:nth-child(2n) { --d: 5%; } }
+@media (min-width: 1021px) { .role:nth-child(2) { --d: 5%; } .role:nth-child(3) { --d: 10%; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(56px); } }
+@keyframes grimpe { from { opacity: 0; transform: translateY(120%); } }
+@keyframes leve { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes colle { from { opacity: 0; transform: scale(2.2) rotate(-14deg); } 50% { opacity: 1; } 75% { transform: scale(.92); } to { transform: none; } }
+@keyframes balaie { from { clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); } to { clip-path: polygon(0 0, 120% 0, 100% 100%, -20% 100%); } }
+@keyframes imprime { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes pose { from { opacity: 0; transform: translateY(80px) rotate(5deg); } to { opacity: 1; transform: none; } }
+@keyframes lit { from { scale: 0 1; } }
+@keyframes projecteurs { from { filter: brightness(.08); } 45% { filter: brightness(.3); } 60% { filter: brightness(1.35); } to { filter: none; } }
+@keyframes bat { to { transform: scale(1.12); } }
+@keyframes defile { to { -webkit-mask-position: -96px 50%; mask-position: -96px 50%; } }
+@keyframes claque { from { opacity: 0; transform: scale(1.35); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes peint { from { clip-path: polygon(-4% -30%, -4% -30%, -12% 130%, -12% 130%); } to { clip-path: polygon(-4% -30%, 114% -30%, 106% 130%, -12% 130%); } }
+@keyframes lumiere { from { filter: brightness(.1); } 12% { filter: brightness(1.3); } 24% { filter: brightness(.35); } 45% { filter: brightness(2.1) contrast(1.04); } to { filter: brightness(1.55) contrast(1.04); } }
+@keyframes avance-photo { from { transform: scale(1.12); } }
+@keyframes monte { from { opacity: 0; transform: translateY(16px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
