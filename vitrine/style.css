@@ -204,6 +204,8 @@ body:has(#b10:checked) .p10, body:has(#b11:checked) .p11, body:has(#b12:checked)
 .vers-page .icone { width: 18px; height: 18px; color: var(--orange); transition: translate .2s var(--sortie); }
 .vers-page:hover { color: var(--orange-vif); }
 .vers-page:hover .icone { translate: 4px; }
+.lien-beatmaker { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: rgb(255 255 255 / .35); }
+.lien-beatmaker:hover { color: var(--orange-vif); text-decoration-color: currentColor; }
 
 .profil { display: grid; grid-template-columns: 48% minmax(0, 1fr); min-height: min(calc(100svh - 65px), 1000px); }
 .profil-photo { position: relative; overflow: hidden; }
