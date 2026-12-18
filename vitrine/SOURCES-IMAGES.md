@@ -41,7 +41,7 @@ Usage gratuit, modification autorisée, crédit facultatif. Interdit : laisser c
 | beat-echangeur | Pochette (en réserve) | @laye-photographe-1913410511 | https://www.pexels.com/photo/33952950/ |
 | beat-ville-avion | Pochette (en réserve) | @raihaan-kamdar-143458559 | https://www.pexels.com/photo/37718391/ |
 | beat-trottoir-neon | Pochette (en réserve) | @john-one-922896241 | https://www.pexels.com/photo/30641513/ |
-| beat-rue-verte | Pochette (en réserve) | @nicolas-santacruz-2684295 | https://www.pexels.com/photo/16061367/ |
+| beat-rue-verte | Pochette (Essos, Mbolé) | @nicolas-santacruz-2684295 | https://www.pexels.com/photo/16061367/ |
 
 Les pochettes sont des exemples : elles seront remplacées par celles des beatmakers. Les talents aussi : il faudra de vrais artistes, avec leur accord, avant la mise en ligne.
 Police : Archivo (Google Fonts, licence OFL).

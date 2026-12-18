@@ -127,7 +127,7 @@ body:has(.choix-beat:checked) .lecteur { translate: -50% 0; visibility: visible;
 body:has(#b1:checked) .p1, body:has(#b2:checked) .p2, body:has(#b3:checked) .p3,
 body:has(#b4:checked) .p4, body:has(#b5:checked) .p5, body:has(#b6:checked) .p6,
 body:has(#b7:checked) .p7, body:has(#b8:checked) .p8, body:has(#b9:checked) .p9,
-body:has(#b10:checked) .p10, body:has(#b11:checked) .p11, body:has(#b12:checked) .p12 { display: grid; }
+body:has(#b10:checked) .p10, body:has(#b11:checked) .p11, body:has(#b12:checked) .p12, body:has(#b13:checked) .p13 { display: grid; }
 .piste img { width: 56px; height: 56px; border-radius: 4px; }
 .piste b, .piste span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .piste span { color: var(--gris); font-size: .9rem; }
@@ -266,6 +266,18 @@ body:has(#b10:checked) .p10, body:has(#b11:checked) .p11, body:has(#b12:checked)
 .choix-titre { display: block; margin-bottom: 8px; color: var(--gris); font-weight: 600; }
 .choix { width: min(100%, 320px); min-height: 48px; padding: 0 14px; border: 1px solid #857a70; border-radius: 4px; background: var(--bitume); color: var(--blanc); font: inherit; font-weight: 600; cursor: pointer; }
 .choix:hover { border-color: var(--blanc); }
+.recherche-barre { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.recherche-barre .choix { width: 100%; }
+.recherche-champ { cursor: text; }
+.recherche-champ::placeholder { color: var(--gris); font-weight: 500; }
+.recherche-champ:focus-visible, .recherche-barre select:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.catalogue .beat.hors-recherche { display: none; }
+.catalogue.aucun-beat .vide { display: grid; }
+.catalogue:has(.recherche-champ:not(:placeholder-shown)) .compte button { visibility: visible; }
+@media (max-width: 1020px) {
+  .recherche-barre { grid-template-columns: 1fr 1fr; }
+  .recherche-mot { grid-column: 1 / -1; }
+}
 .catalogue .beats { order: 3; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: total; }
 .catalogue .beat { counter-increment: total; }
 /* Le nombre se compte tout seul : une carte cachée ne compte pas */
@@ -296,6 +308,7 @@ body:has(#b10:checked) .p10, body:has(#b11:checked) .p11, body:has(#b12:checked)
 .catalogue:has(#s-ndombolo:checked) .beat:not(.ndombolo),
 .catalogue:has(#s-rnb:checked) .beat:not(.rnb),
 .catalogue:has(#s-amapiano:checked) .beat:not(.amapiano),
+.catalogue:has(#s-mbole:checked) .beat:not(.mbole),
 .catalogue:has(#x-5:checked) .beat:not(.x5),
 .catalogue:has(#x-8:checked) .beat:not(.x8) { display: none; }
 /* Aucun résultat pour ce couple de filtres */

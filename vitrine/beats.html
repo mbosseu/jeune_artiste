@@ -36,6 +36,7 @@
             <label><input class="cache" type="radio" name="genre" id="s-ndombolo">Ndombolo</label>
             <label><input class="cache" type="radio" name="genre" id="s-rnb">R&amp;B</label>
             <label><input class="cache" type="radio" name="genre" id="s-amapiano">Amapiano</label>
+            <label><input class="cache" type="radio" name="genre" id="s-mbole">Mbolé</label>
           </div>
         </fieldset>
         <fieldset>
@@ -47,123 +48,184 @@
           </div>
         </fieldset>
       </div>
+      <div class="recherche-barre">
+        <div class="recherche-mot">
+          <label class="choix-titre" for="q">Rechercher</label>
+          <input class="choix recherche-champ" type="search" id="q" name="q" placeholder="Titre, beatmaker, ambiance..." autocomplete="off">
+        </div>
+        <div>
+          <label class="choix-titre" for="tempo">Tempo</label>
+          <select class="choix" id="tempo">
+            <option value="">Tous</option>
+            <option value="lent">Lent, moins de 100 BPM</option>
+            <option value="moyen">Moyen, 100 à 129 BPM</option>
+            <option value="rapide">Rapide, 130 BPM et plus</option>
+          </select>
+        </div>
+        <div>
+          <label class="choix-titre" for="humeur">Ambiance</label>
+          <select class="choix" id="humeur">
+            <option value="">Toutes</option>
+            <option value="sombre">Sombre</option>
+            <option value="festif">Festif</option>
+            <option value="chill">Chill</option>
+            <option value="romantique">Romantique</option>
+            <option value="energique">Énergique</option>
+          </select>
+        </div>
+        <div>
+          <label class="choix-titre" for="cle">Tonalité</label>
+          <select class="choix" id="cle">
+            <option value="">Toutes</option>
+            <option value="mineur">Toutes les mineures</option>
+            <option value="majeur">Toutes les majeures</option>
+            <option>Do mineur</option>
+            <option>Ré mineur</option>
+            <option>Fa mineur</option>
+            <option>Sol mineur</option>
+            <option>La mineur</option>
+            <option>Do majeur</option>
+            <option>Ré majeur</option>
+            <option>Sol majeur</option>
+          </select>
+        </div>
+        <div>
+          <label class="choix-titre" for="tri">Trier par</label>
+          <select class="choix" id="tri">
+            <option value="">Les plus récents</option>
+            <option value="prix-bas">Prix, du moins cher</option>
+            <option value="prix-haut">Prix, du plus cher</option>
+            <option value="bpm-bas">Tempo, du plus lent</option>
+            <option value="bpm-haut">Tempo, du plus rapide</option>
+          </select>
+        </div>
+      </div>
     </form>
     <ul class="beats">
-      <li class="beat drill x8">
+      <li class="beat drill x8" data-ordre="1" data-bpm="142" data-prix="7000" data-humeur="sombre" data-cle="Do mineur">
         <label class="pochette">
           <input class="cache choix-beat" type="radio" name="beat" id="b1" aria-label="Écouter Bloc 9, Nord Makers">
           <img src="images/beat-bloc-9.webp" width="560" height="560" fetchpriority="high" decoding="async" alt="Silhouette d'un rappeur au micro devant une fumée rouge">
           <span class="sticker affiche">Drill</span>
           <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
         </label>
-        <div class="beat-infos"><div><h2><a class="vers-page" href="bloc-9.html">Bloc 9<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2><p class="nb"><a class="lien-beatmaker" href="nord-makers.html">Nord Makers</a> · 142 BPM</p></div><p class="prix nb"><small>dès</small> 7 000 FCFA</p></div>
+        <div class="beat-infos"><div><h2><a class="vers-page" href="bloc-9.html">Bloc 9<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2><p class="nb"><a class="lien-beatmaker" href="nord-makers.html">Nord Makers</a> · 142 BPM · Do mineur</p></div><p class="prix nb"><small>dès</small> 7 000 FCFA</p></div>
       </li>
-      <li class="beat afrobeat x5 x8">
+      <li class="beat mbole x5 x8" data-ordre="2" data-bpm="128" data-prix="5000" data-humeur="festif" data-cle="Sol majeur">
+        <label class="pochette">
+          <input class="cache choix-beat" type="radio" name="beat" id="b13" aria-label="Écouter Essos, Mvog Beats">
+          <img src="images/beat-rue-verte.webp" width="560" height="560" loading="lazy" decoding="async" alt="Rue vide la nuit sous une lumière verte">
+          <span class="sticker affiche">Mbolé</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Essos</h2><p class="nb">Mvog Beats · 128 BPM · Sol majeur</p></div><p class="prix nb"><small>dès</small> 5 000 FCFA</p></div>
+      </li>
+      <li class="beat afrobeat x5 x8" data-ordre="3" data-bpm="104" data-prix="5000" data-humeur="festif" data-cle="Sol majeur">
         <label class="pochette">
           <input class="cache choix-beat" type="radio" name="beat" id="b2" aria-label="Écouter Dernier taxi, Kolo Prod">
           <img src="images/beat-dernier-taxi.webp" width="560" height="560"  decoding="async" alt="Minibus jaunes arrêtés dans une rue de Lagos, la nuit">
           <span class="sticker affiche">Afrobeat</span>
           <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
         </label>
-        <div class="beat-infos"><div><h2>Dernier taxi</h2><p class="nb">Kolo Prod · 104 BPM</p></div><p class="prix nb"><small>dès</small> 5 000 FCFA</p></div>
+        <div class="beat-infos"><div><h2>Dernier taxi</h2><p class="nb">Kolo Prod · 104 BPM · Sol majeur</p></div><p class="prix nb"><small>dès</small> 5 000 FCFA</p></div>
       </li>
-      <li class="beat rnb x8">
+      <li class="beat rnb x8" data-ordre="4" data-bpm="84" data-prix="8000" data-humeur="romantique" data-cle="La mineur">
         <label class="pochette">
           <input class="cache choix-beat" type="radio" name="beat" id="b3" aria-label="Écouter Siège arrière, Kolo Prod">
           <img src="images/beat-siege-arriere.webp" width="560" height="560"  decoding="async" alt="Sièges vides d'une rame de métro sous une lumière turquoise">
           <span class="sticker affiche">R&amp;B</span>
           <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
         </label>
-        <div class="beat-infos"><div><h2>Siège arrière</h2><p class="nb">Kolo Prod · 84 BPM</p></div><p class="prix nb"><small>dès</small> 8 000 FCFA</p></div>
+        <div class="beat-infos"><div><h2>Siège arrière</h2><p class="nb">Kolo Prod · 84 BPM · La mineur</p></div><p class="prix nb"><small>dès</small> 8 000 FCFA</p></div>
       </li>
-      <li class="beat ndombolo x5 x8">
+      <li class="beat ndombolo x5 x8" data-ordre="5" data-bpm="118" data-prix="5000" data-humeur="festif" data-cle="Ré majeur">
         <label class="pochette">
           <input class="cache choix-beat" type="radio" name="beat" id="b4" aria-label="Écouter Fumée, Zang Beats">
           <img src="images/beat-fumee.webp" width="560" height="560"  decoding="async" alt="Deux rappeurs en silhouette dans une fumée orange">
           <span class="sticker affiche">Ndombolo</span>
           <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
         </label>
-        <div class="beat-infos"><div><h2>Fumée</h2><p class="nb">Zang Beats · 118 BPM</p></div><p class="prix nb"><small>dès</small> 5 000 FCFA</p></div>
+        <div class="beat-infos"><div><h2>Fumée</h2><p class="nb">Zang Beats · 118 BPM · Ré majeur</p></div><p class="prix nb"><small>dès</small> 5 000 FCFA</p></div>
       </li>
-      <li class="beat rap x5 x8">
+      <li class="beat rap x5 x8" data-ordre="6" data-bpm="96" data-prix="5000" data-humeur="energique" data-cle="Fa mineur">
         <label class="pochette">
           <input class="cache choix-beat" type="radio" name="beat" id="b5" aria-label="Écouter Sans frein, Nord Makers">
           <img src="images/beat-sans-frein.webp" width="560" height="560" loading="lazy" decoding="async" alt="Traînées de phares sur une avenue, la nuit">
           <span class="sticker affiche">Rap</span>
           <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
         </label>
-        <div class="beat-infos"><div><h2>Sans frein</h2><p class="nb"><a class="lien-beatmaker" href="nord-makers.html">Nord Makers</a> · 96 BPM</p></div><p class="prix nb"><small>dès</small> 5 000 FCFA</p></div>
+        <div class="beat-infos"><div><h2>Sans frein</h2><p class="nb"><a class="lien-beatmaker" href="nord-makers.html">Nord Makers</a> · 96 BPM · Fa mineur</p></div><p class="prix nb"><small>dès</small> 5 000 FCFA</p></div>
       </li>
-      <li class="beat amapiano">
+      <li class="beat amapiano" data-ordre="7" data-bpm="112" data-prix="10000" data-humeur="chill" data-cle="La mineur">
         <label class="pochette">
           <input class="cache choix-beat" type="radio" name="beat" id="b6" aria-label="Écouter Zone rouge, Zang Beats">
           <img src="images/beat-zone-rouge.webp" width="560" height="560" loading="lazy" decoding="async" alt="Couloir baigné d'une lumière rouge avec une enseigne au néon">
           <span class="sticker affiche">Amapiano</span>
           <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
         </label>
-        <div class="beat-infos"><div><h2>Zone rouge</h2><p class="nb">Zang Beats · 112 BPM</p></div><p class="prix nb"><small>dès</small> 10 000 FCFA</p></div>
+        <div class="beat-infos"><div><h2>Zone rouge</h2><p class="nb">Zang Beats · 112 BPM · La mineur</p></div><p class="prix nb"><small>dès</small> 10 000 FCFA</p></div>
       </li>
-      <li class="beat drill x8">
+      <li class="beat drill x8" data-ordre="8" data-bpm="140" data-prix="7000" data-humeur="sombre" data-cle="Sol mineur">
         <label class="pochette">
           <input class="cache choix-beat" type="radio" name="beat" id="b7" aria-label="Écouter Rond-point, Nord Makers">
           <img src="images/beat-rond-point.webp" width="560" height="560" loading="lazy" decoding="async" alt="Tunnel rond éclairé en rouge et bleu dans le noir">
           <span class="sticker affiche">Drill</span>
           <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
         </label>
-        <div class="beat-infos"><div><h2>Rond-point</h2><p class="nb"><a class="lien-beatmaker" href="nord-makers.html">Nord Makers</a> · 140 BPM</p></div><p class="prix nb"><small>dès</small> 7 000 FCFA</p></div>
+        <div class="beat-infos"><div><h2>Rond-point</h2><p class="nb"><a class="lien-beatmaker" href="nord-makers.html">Nord Makers</a> · 140 BPM · Sol mineur</p></div><p class="prix nb"><small>dès</small> 7 000 FCFA</p></div>
       </li>
-      <li class="beat afrobeat">
+      <li class="beat afrobeat" data-ordre="9" data-bpm="108" data-prix="12000" data-humeur="chill" data-cle="Do majeur">
         <label class="pochette">
           <input class="cache choix-beat" type="radio" name="beat" id="b8" aria-label="Écouter Néon, Kolo Prod">
           <img src="images/beat-neon.webp" width="560" height="560" loading="lazy" decoding="async" alt="Escalier bordé de néons rouges et violets">
           <span class="sticker affiche">Afrobeat</span>
           <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
         </label>
-        <div class="beat-infos"><div><h2>Néon</h2><p class="nb">Kolo Prod · 108 BPM</p></div><p class="prix nb"><small>dès</small> 12 000 FCFA</p></div>
+        <div class="beat-infos"><div><h2>Néon</h2><p class="nb">Kolo Prod · 108 BPM · Do majeur</p></div><p class="prix nb"><small>dès</small> 12 000 FCFA</p></div>
       </li>
-      <li class="beat rap x8">
+      <li class="beat rap x8" data-ordre="10" data-bpm="92" data-prix="6000" data-humeur="sombre" data-cle="Ré mineur">
         <label class="pochette">
           <input class="cache choix-beat" type="radio" name="beat" id="b9" aria-label="Écouter Sous le pont, Kolo Prod">
           <img src="images/beat-sous-le-pont.webp" width="560" height="560" loading="lazy" decoding="async" alt="Passant dans un tunnel couvert de graffitis">
           <span class="sticker affiche">Rap</span>
           <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
         </label>
-        <div class="beat-infos"><div><h2>Sous le pont</h2><p class="nb">Kolo Prod · 92 BPM</p></div><p class="prix nb"><small>dès</small> 6 000 FCFA</p></div>
+        <div class="beat-infos"><div><h2>Sous le pont</h2><p class="nb">Kolo Prod · 92 BPM · Ré mineur</p></div><p class="prix nb"><small>dès</small> 6 000 FCFA</p></div>
       </li>
-      <li class="beat ndombolo x5 x8">
+      <li class="beat ndombolo x5 x8" data-ordre="11" data-bpm="122" data-prix="4000" data-humeur="festif" data-cle="Sol majeur">
         <label class="pochette">
           <input class="cache choix-beat" type="radio" name="beat" id="b10" aria-label="Écouter Gare routière, Zang Beats">
           <img src="images/beat-gare-routiere.webp" width="560" height="560" loading="lazy" decoding="async" alt="Minibus blanc aux phares allumés dans une gare routière, la nuit">
           <span class="sticker affiche">Ndombolo</span>
           <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
         </label>
-        <div class="beat-infos"><div><h2>Gare routière</h2><p class="nb">Zang Beats · 122 BPM</p></div><p class="prix nb"><small>dès</small> 4 000 FCFA</p></div>
+        <div class="beat-infos"><div><h2>Gare routière</h2><p class="nb">Zang Beats · 122 BPM · Sol majeur</p></div><p class="prix nb"><small>dès</small> 4 000 FCFA</p></div>
       </li>
-      <li class="beat drill">
+      <li class="beat drill" data-ordre="12" data-bpm="144" data-prix="9000" data-humeur="sombre" data-cle="Fa mineur">
         <label class="pochette">
           <input class="cache choix-beat" type="radio" name="beat" id="b11" aria-label="Écouter Couvre-feu, Nord Makers">
           <img src="images/beat-couvre-feu.webp" width="560" height="560" loading="lazy" decoding="async" alt="Ruelle orange éclairée par des lampadaires, la nuit">
           <span class="sticker affiche">Drill</span>
           <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
         </label>
-        <div class="beat-infos"><div><h2>Couvre-feu</h2><p class="nb"><a class="lien-beatmaker" href="nord-makers.html">Nord Makers</a> · 144 BPM</p></div><p class="prix nb"><small>dès</small> 9 000 FCFA</p></div>
+        <div class="beat-infos"><div><h2>Couvre-feu</h2><p class="nb"><a class="lien-beatmaker" href="nord-makers.html">Nord Makers</a> · 144 BPM · Fa mineur</p></div><p class="prix nb"><small>dès</small> 9 000 FCFA</p></div>
       </li>
-      <li class="beat rnb">
+      <li class="beat rnb" data-ordre="13" data-bpm="78" data-prix="9000" data-humeur="romantique" data-cle="Ré mineur">
         <label class="pochette">
           <input class="cache choix-beat" type="radio" name="beat" id="b12" aria-label="Écouter Dernière marche, Kolo Prod">
           <img src="images/beat-derniere-marche.webp" width="560" height="560" loading="lazy" decoding="async" alt="Escalier de métro vide sous des tubes rouges">
           <span class="sticker affiche">R&amp;B</span>
           <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
         </label>
-        <div class="beat-infos"><div><h2>Dernière marche</h2><p class="nb">Kolo Prod · 78 BPM</p></div><p class="prix nb"><small>dès</small> 9 000 FCFA</p></div>
+        <div class="beat-infos"><div><h2>Dernière marche</h2><p class="nb">Kolo Prod · 78 BPM · Ré mineur</p></div><p class="prix nb"><small>dès</small> 9 000 FCFA</p></div>
       </li>
     </ul>
     <div class="vide">
-      <h2>Rien à ce prix</h2>
-      <p class="intro">Aucun beat de ce genre dans ce budget pour l'instant.</p>
+      <h2>Aucun beat trouvé</h2>
+      <p class="intro">Essaie un autre mot, ou enlève un filtre.</p>
       <button class="btn btn-plein" type="reset" form="filtres">Tout afficher</button>
     </div>
-    <p class="compte"><b class="nb"></b> sur 12 beats <button class="lien" type="reset" form="filtres">Effacer les filtres</button></p>
+    <p class="compte"><b class="nb"></b> sur 13 beats <button class="lien" type="reset" form="filtres">Effacer les filtres</button></p>
   </section>
 
   <section class="aplat orange" aria-labelledby="t-bande">
@@ -271,6 +333,14 @@
     <a class="btn btn-plein btn-petit nb" href="inscription.html">9 000 FCFA</a>
     <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
   </div>
+  <div class="piste p13">
+    <img src="images/beat-rue-verte.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Essos</b><span>Mvog Beats</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">5 000 FCFA</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
 </aside>
+<script src="recherche.js"></script>
 </body>
 </html>
