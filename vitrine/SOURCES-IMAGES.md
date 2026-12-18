@@ -12,7 +12,7 @@ Usage gratuit, modification autorisée, crédit facultatif. Interdit : laisser c
 | scene-1600 | Final | @athul-r-s-2150184035 | https://www.pexels.com/photo/37166326/ |
 | beat-dernier-taxi (Lagos) | Pochette | @david-iloba-28486424 | https://www.pexels.com/photo/16114743/ |
 | beat-bloc-9 | Pochette | @riccardo-vespa-594469796 | https://www.pexels.com/photo/17413080/ |
-| talent-lyna | Talent | @zeynep-sude-emek-193601188 | https://www.pexels.com/photo/20267265/ |
+| talent-lyna, lyna-900 / 1400, son-terminus | Talent et page artiste | @zeynep-sude-emek-193601188 | https://www.pexels.com/photo/20267265/ |
 | talent-ryko | Talent | @toniimal | https://www.pexels.com/photo/30180703/ |
 | talent-kolo | Talent | @jaygraphics76 | https://www.pexels.com/photo/27092707/ |
 | talent-ezra | Talent | @wolrider | https://www.pexels.com/photo/27658403/ |
