@@ -33,6 +33,15 @@ Usage gratuit, modification autorisée, crédit facultatif. Interdit : laisser c
 | beat-zone-rouge | Pochette | @mitchel3uo | https://www.pexels.com/photo/6998682/ |
 | beat-derniere-marche | Pochette | @wizarto | https://www.pexels.com/photo/14604968/ |
 | beat-neon | Pochette | @bence-lengyel-1721287 | https://www.pexels.com/photo/3280178/ |
+| nord-studio-900 / 1400 | Page beatmaker (Nord Makers) | @anthonyshkraba-production | https://www.pexels.com/photo/8412341/ |
+| nord-console-800 | Page beatmaker, « Dans son studio » | @anthonyshkraba-production | https://www.pexels.com/photo/8412339/ |
+| talent-mpc | Talent (en réserve) | @ken-will-114409576 | https://www.pexels.com/photo/9726872/ |
+| talent-studio-sombre | Talent (en réserve) | @jaygraphics76 | https://www.pexels.com/photo/38906379/ |
+| talent-mur-rouge | Talent (en réserve) | @kaiser-leo-xiv-173738285 | https://www.pexels.com/photo/28003172/ |
+| beat-echangeur | Pochette (en réserve) | @laye-photographe-1913410511 | https://www.pexels.com/photo/33952950/ |
+| beat-ville-avion | Pochette (en réserve) | @raihaan-kamdar-143458559 | https://www.pexels.com/photo/37718391/ |
+| beat-trottoir-neon | Pochette (en réserve) | @john-one-922896241 | https://www.pexels.com/photo/30641513/ |
+| beat-rue-verte | Pochette (en réserve) | @nicolas-santacruz-2684295 | https://www.pexels.com/photo/16061367/ |
 
 Les pochettes sont des exemples : elles seront remplacées par celles des beatmakers. Les talents aussi : il faudra de vrais artistes, avec leur accord, avant la mise en ligne.
 Police : Archivo (Google Fonts, licence OFL).

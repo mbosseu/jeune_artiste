@@ -227,6 +227,7 @@ body:has(#b10:checked) .p10, body:has(#b11:checked) .p11, body:has(#b12:checked)
 .sortie-son { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px clamp(32px, 5vw, 80px); align-items: center; }
 .sortie-son .intro { margin: 20px 0 32px; }
 .sortie-son .equipe { margin: 14px 0 12px; max-width: 520px; }
+.photo-studio { aspect-ratio: 1; overflow: hidden; border-radius: 4px; background: var(--bitume-2); }
 .equipe small { color: var(--gris); font-size: .9rem; }
 .titres-tete { margin: clamp(48px, 6vw, 88px) 0 16px; }
 .titres { border-top: 1px solid var(--ligne); }
