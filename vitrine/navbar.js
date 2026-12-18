@@ -13,6 +13,7 @@
     beats: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
     defis: '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
     studio: '<path d="M6 4v16M12 4v16M18 4v16M4 9h4M10 15h4M16 8h4"/>',
+    compte: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/>',
   };
   const icone = (nom) => `<svg class="icone" viewBox="0 0 24 24" aria-hidden="true">${icones[nom]}</svg>`;
 
@@ -38,7 +39,8 @@
 
 <nav class="dock verre" aria-label="Menu mobile">
   ${liens.filter((l) => l.icone).map((l) => `<a href="${l.href}"${l.fichier ? actif(l.fichier) : ""}>${icone(l.icone)}${l.nom}</a>`).join("\n  ")}
-</nav>`;
+  <a href="connexion.html">${icone("compte")}Compte</a>
+</nav>`; /* « Compte » : sur téléphone, l'en-tête cache « Se connecter » ; le dock le garde à portée de pouce */
 
   document.currentScript.insertAdjacentHTML("beforebegin", entete);
 })();
