@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b0a">
+<title>Ta page | Jeune Artiste</title>
+<meta name="description" content="Choisis ton nom de scène, ton pays et ton style.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff6a2b'%3E%3Cpath d='M2 9h4v6H2zM8 3h4v18H8zM14 7h4v10h-4zM20 10h3v4h-3z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="compte.js" defer></script>
+</head>
+<body>
+<!-- Étape affichée au retour de Google. À brancher : ajouter un attribut name à chaque champ et method="post" au formulaire. Sans name, rien ne part dans l'adresse de la page. -->
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="nav verre">
+  <a class="logo affiche" href="index.html" aria-label="Jeune Artiste, accueil"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h4v6H2zM8 3h4v18H8zM14 7h4v10h-4zM20 10h3v4h-3z"/></svg>Jeune Artiste</a>
+  <a class="lien" href="talents.html">Plus tard</a>
+</header>
+<main class="entree" id="contenu">
+  <div class="entree-photo">
+    <img src="images/heros-1600.webp" alt="">
+  </div>
+  <div class="entree-corps">
+    <h1><span>Monte</span> <span>ta page</span></h1>
+    <div class="personne" id="personne" hidden>
+      <img alt="" width="44" height="44" referrerpolicy="no-referrer">
+      <p><b></b><small></small></p>
+      <button class="lien" type="button">Changer de compte</button>
+    </div>
+    <form action="inscription-terminee.html">
+      <div class="champ">
+        <label for="nom">Ton nom de scène ou pseudo</label>
+        <input type="text" id="nom" required maxlength="40" pattern=".*\S.*" autocomplete="nickname" aria-describedby="nom-erreur">
+        <p class="champ-erreur" id="nom-erreur">Écris le nom que les gens verront.</p>
+      </div>
+      <div class="champ">
+        <label for="pays">Ton pays</label>
+        <select id="pays" required autocomplete="country-name" aria-describedby="pays-erreur">
+          <option value="">Choisis ton pays</option>
+          <option>Afrique du Sud</option>
+          <option>Algérie</option>
+          <option>Angola</option>
+          <option>Bénin</option>
+          <option>Botswana</option>
+          <option>Burkina Faso</option>
+          <option>Burundi</option>
+          <option>Cameroun</option>
+          <option>Cap-Vert</option>
+          <option>Comores</option>
+          <option>Congo</option>
+          <option>Côte d'Ivoire</option>
+          <option>Djibouti</option>
+          <option>Égypte</option>
+          <option>Érythrée</option>
+          <option>Eswatini</option>
+          <option>Éthiopie</option>
+          <option>Gabon</option>
+          <option>Gambie</option>
+          <option>Ghana</option>
+          <option>Guinée</option>
+          <option>Guinée-Bissau</option>
+          <option>Guinée équatoriale</option>
+          <option>Kenya</option>
+          <option>Lesotho</option>
+          <option>Liberia</option>
+          <option>Libye</option>
+          <option>Madagascar</option>
+          <option>Malawi</option>
+          <option>Mali</option>
+          <option>Maroc</option>
+          <option>Maurice</option>
+          <option>Mauritanie</option>
+          <option>Mozambique</option>
+          <option>Namibie</option>
+          <option>Niger</option>
+          <option>Nigeria</option>
+          <option>Ouganda</option>
+          <option>RD Congo</option>
+          <option>République centrafricaine</option>
+          <option>Rwanda</option>
+          <option>Sao Tomé-et-Principe</option>
+          <option>Sénégal</option>
+          <option>Seychelles</option>
+          <option>Sierra Leone</option>
+          <option>Somalie</option>
+          <option>Soudan</option>
+          <option>Soudan du Sud</option>
+          <option>Tanzanie</option>
+          <option>Tchad</option>
+          <option>Togo</option>
+          <option>Tunisie</option>
+          <option>Zambie</option>
+          <option>Zimbabwe</option>
+          <option>Hors d'Afrique</option>
+        </select>
+        <p class="champ-erreur" id="pays-erreur">Choisis un pays dans la liste.</p>
+      </div>
+      <div class="champ">
+        <label for="ville">Ta ville</label>
+        <input type="text" id="ville" required maxlength="60" pattern=".*\S.*" autocomplete="address-level2" aria-describedby="ville-erreur">
+        <p class="champ-erreur" id="ville-erreur">Écris ta ville.</p>
+      </div>
+      <fieldset class="champ">
+        <legend>Ton style <small>(facultatif, plusieurs choix possibles)</small></legend>
+        <div class="filtres">
+          <label><input class="cache" type="checkbox">Afrobeat</label>
+          <label><input class="cache" type="checkbox">Amapiano</label>
+          <label><input class="cache" type="checkbox">Coupé-décalé</label>
+          <label><input class="cache" type="checkbox">Drill</label>
+          <label><input class="cache" type="checkbox">Gengetone</label>
+          <label><input class="cache" type="checkbox">Gospel</label>
+          <label><input class="cache" type="checkbox">Mbalax</label>
+          <label><input class="cache" type="checkbox">Mbolé</label>
+          <label><input class="cache" type="checkbox">Ndombolo</label>
+          <label><input class="cache" type="checkbox">R&amp;B</label>
+          <label><input class="cache" type="checkbox">Raï</label>
+          <label><input class="cache" type="checkbox">Rap</label>
+        </div>
+      </fieldset>
+      <div class="champ">
+        <label class="accord"><input type="checkbox" id="droits" required aria-describedby="droits-erreur"><span>Je publierai seulement des sons et des images dont j'ai les droits.</span></label>
+        <p class="champ-erreur" id="droits-erreur">Coche cette case pour ouvrir ta page.</p>
+      </div>
+      <button class="btn btn-plein" type="submit">Ouvrir ma page</button>
+      <p class="entree-note">On reprend ta photo Google. Tu pourras tout changer ensuite.</p>
+    </form>
+  </div>
+</main>
+</body>
+</html>

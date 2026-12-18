@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b0a">
+<title>Connexion | Jeune Artiste</title>
+<meta name="description" content="Connecte-toi à Jeune Artiste avec ton compte Google.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff6a2b'%3E%3Cpath d='M2 9h4v6H2zM8 3h4v18H8zM14 7h4v10h-4zM20 10h3v4h-3z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="compte.js" defer></script>
+</head>
+<body>
+<!-- Connexion Google : compte.js. Quand la base de données existera, envoyer vers inscription.html si le compte n'existe pas. -->
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="nav verre">
+  <a class="logo affiche" href="index.html" aria-label="Jeune Artiste, accueil"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h4v6H2zM8 3h4v18H8zM14 7h4v10h-4zM20 10h3v4h-3z"/></svg>Jeune Artiste</a>
+  <a class="lien" href="inscription.html">S'inscrire</a>
+</header>
+<main class="entree" id="contenu">
+  <div class="entree-photo">
+    <img src="images/scene-1600.webp" alt="">
+  </div>
+  <div class="entree-corps">
+    <h1><span>Te</span> <span>revoilà</span></h1>
+    <form action="connexion.html#erreur" data-google="inscription-terminee.html">
+      <p class="entree-erreur" id="erreur" role="alert"><b>Google n'a pas répondu.</b> Tu n'es pas connecté. Vérifie ta connexion, puis réessaie.</p>
+      <p class="intro">Reprends le compte Google de ton inscription. Pas de mot de passe à retenir.</p>
+      <button class="btn btn-google" type="submit"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuer avec Google</span></button>
+      <p class="entree-note">Pas encore de compte ? <a class="lien" href="inscription.html">Créer le mien</a></p>
+    </form>
+  </div>
+</main>
+</body>
+</html>

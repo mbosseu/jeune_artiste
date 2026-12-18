@@ -260,6 +260,9 @@ body:has(#b10:checked) .p10, body:has(#b11:checked) .p11, body:has(#b12:checked)
 .catalogue-filtres fieldset { min-width: 0; }
 .catalogue-filtres legend { margin-bottom: 8px; padding: 0; color: var(--gris); font-weight: 600; }
 .catalogue-filtres .filtres { flex-wrap: wrap; }
+.choix-titre { display: block; margin-bottom: 8px; color: var(--gris); font-weight: 600; }
+.choix { width: min(100%, 320px); min-height: 48px; padding: 0 14px; border: 1px solid #857a70; border-radius: 4px; background: var(--bitume); color: var(--blanc); font: inherit; font-weight: 600; cursor: pointer; }
+.choix:hover { border-color: var(--blanc); }
 .catalogue .beats { order: 3; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: total; }
 .catalogue .beat { counter-increment: total; }
 /* Le nombre se compte tout seul : une carte cachée ne compte pas */
@@ -269,59 +272,74 @@ body:has(#b10:checked) .p10, body:has(#b11:checked) .p11, body:has(#b12:checked)
 .compte b::before { content: counter(total); }
 .compte button, .vide button { font: inherit; font-weight: 700; border: 0; cursor: pointer; }
 .compte button { margin-left: auto; padding: 0; border: 0; background: none; color: var(--blanc); visibility: hidden; }
-.catalogue:has(.filtres label:not(:first-child) :checked) .compte button { visibility: visible; }
+.catalogue:has(.filtres label:not(:first-child) :checked, .choix option:not(:first-child):checked) .compte button { visibility: visible; }
 .vide { order: 4; display: none; justify-items: start; gap: 16px; padding: clamp(32px, 6vw, 72px) 0; }
 .catalogue:has(#g-rap:checked) .beat:not(.rap),
 .catalogue:has(#g-chant:checked) .beat:not(.chant),
 .catalogue:has(#g-prod:checked) .beat:not(.prod),
 .catalogue:has(#g-dj:checked) .beat:not(.dj),
-.catalogue:has(#v-douala:checked) .beat:not(.douala),
-.catalogue:has(#v-yaounde:checked) .beat:not(.yaounde),
-.catalogue:has(#v-bafoussam:checked) .beat:not(.bafoussam),
-.catalogue:has(#v-garoua:checked) .beat:not(.garoua),
-.catalogue:has(#v-buea:checked) .beat:not(.buea),
-.catalogue:has(#v-maroua:checked) .beat:not(.maroua),
+.catalogue:has([value="afrique-du-sud"]:checked) .beat:not(.afrique-du-sud),
+.catalogue:has([value="cameroun"]:checked) .beat:not(.cameroun),
+.catalogue:has([value="cote-ivoire"]:checked) .beat:not(.cote-ivoire),
+.catalogue:has([value="ghana"]:checked) .beat:not(.ghana),
+.catalogue:has([value="kenya"]:checked) .beat:not(.kenya),
+.catalogue:has([value="maroc"]:checked) .beat:not(.maroc),
+.catalogue:has([value="nigeria"]:checked) .beat:not(.nigeria),
+.catalogue:has([value="rdc"]:checked) .beat:not(.rdc),
+.catalogue:has([value="senegal"]:checked) .beat:not(.senegal),
 .catalogue:has(#s-drill:checked) .beat:not(.drill),
 .catalogue:has(#s-afrobeat:checked) .beat:not(.afrobeat),
 .catalogue:has(#s-rap:checked) .beat:not(.rap),
-.catalogue:has(#s-mbole:checked) .beat:not(.mbole),
+.catalogue:has(#s-ndombolo:checked) .beat:not(.ndombolo),
 .catalogue:has(#s-rnb:checked) .beat:not(.rnb),
 .catalogue:has(#s-amapiano:checked) .beat:not(.amapiano),
 .catalogue:has(#x-5:checked) .beat:not(.x5),
 .catalogue:has(#x-8:checked) .beat:not(.x8) { display: none; }
 /* Aucun résultat pour ce couple de filtres */
-.catalogue:has(#g-rap:checked):has(#v-douala:checked):not(:has(.rap.douala)) .vide,
-.catalogue:has(#g-rap:checked):has(#v-yaounde:checked):not(:has(.rap.yaounde)) .vide,
-.catalogue:has(#g-rap:checked):has(#v-bafoussam:checked):not(:has(.rap.bafoussam)) .vide,
-.catalogue:has(#g-rap:checked):has(#v-garoua:checked):not(:has(.rap.garoua)) .vide,
-.catalogue:has(#g-rap:checked):has(#v-buea:checked):not(:has(.rap.buea)) .vide,
-.catalogue:has(#g-rap:checked):has(#v-maroua:checked):not(:has(.rap.maroua)) .vide,
-.catalogue:has(#g-chant:checked):has(#v-douala:checked):not(:has(.chant.douala)) .vide,
-.catalogue:has(#g-chant:checked):has(#v-yaounde:checked):not(:has(.chant.yaounde)) .vide,
-.catalogue:has(#g-chant:checked):has(#v-bafoussam:checked):not(:has(.chant.bafoussam)) .vide,
-.catalogue:has(#g-chant:checked):has(#v-garoua:checked):not(:has(.chant.garoua)) .vide,
-.catalogue:has(#g-chant:checked):has(#v-buea:checked):not(:has(.chant.buea)) .vide,
-.catalogue:has(#g-chant:checked):has(#v-maroua:checked):not(:has(.chant.maroua)) .vide,
-.catalogue:has(#g-prod:checked):has(#v-douala:checked):not(:has(.prod.douala)) .vide,
-.catalogue:has(#g-prod:checked):has(#v-yaounde:checked):not(:has(.prod.yaounde)) .vide,
-.catalogue:has(#g-prod:checked):has(#v-bafoussam:checked):not(:has(.prod.bafoussam)) .vide,
-.catalogue:has(#g-prod:checked):has(#v-garoua:checked):not(:has(.prod.garoua)) .vide,
-.catalogue:has(#g-prod:checked):has(#v-buea:checked):not(:has(.prod.buea)) .vide,
-.catalogue:has(#g-prod:checked):has(#v-maroua:checked):not(:has(.prod.maroua)) .vide,
-.catalogue:has(#g-dj:checked):has(#v-douala:checked):not(:has(.dj.douala)) .vide,
-.catalogue:has(#g-dj:checked):has(#v-yaounde:checked):not(:has(.dj.yaounde)) .vide,
-.catalogue:has(#g-dj:checked):has(#v-bafoussam:checked):not(:has(.dj.bafoussam)) .vide,
-.catalogue:has(#g-dj:checked):has(#v-garoua:checked):not(:has(.dj.garoua)) .vide,
-.catalogue:has(#g-dj:checked):has(#v-buea:checked):not(:has(.dj.buea)) .vide,
-.catalogue:has(#g-dj:checked):has(#v-maroua:checked):not(:has(.dj.maroua)) .vide,
+.catalogue:has(#g-rap:checked):has([value="afrique-du-sud"]:checked):not(:has(.rap.afrique-du-sud)) .vide,
+.catalogue:has(#g-rap:checked):has([value="cameroun"]:checked):not(:has(.rap.cameroun)) .vide,
+.catalogue:has(#g-rap:checked):has([value="cote-ivoire"]:checked):not(:has(.rap.cote-ivoire)) .vide,
+.catalogue:has(#g-rap:checked):has([value="ghana"]:checked):not(:has(.rap.ghana)) .vide,
+.catalogue:has(#g-rap:checked):has([value="kenya"]:checked):not(:has(.rap.kenya)) .vide,
+.catalogue:has(#g-rap:checked):has([value="maroc"]:checked):not(:has(.rap.maroc)) .vide,
+.catalogue:has(#g-rap:checked):has([value="nigeria"]:checked):not(:has(.rap.nigeria)) .vide,
+.catalogue:has(#g-rap:checked):has([value="rdc"]:checked):not(:has(.rap.rdc)) .vide,
+.catalogue:has(#g-rap:checked):has([value="senegal"]:checked):not(:has(.rap.senegal)) .vide,
+.catalogue:has(#g-chant:checked):has([value="afrique-du-sud"]:checked):not(:has(.chant.afrique-du-sud)) .vide,
+.catalogue:has(#g-chant:checked):has([value="cameroun"]:checked):not(:has(.chant.cameroun)) .vide,
+.catalogue:has(#g-chant:checked):has([value="cote-ivoire"]:checked):not(:has(.chant.cote-ivoire)) .vide,
+.catalogue:has(#g-chant:checked):has([value="ghana"]:checked):not(:has(.chant.ghana)) .vide,
+.catalogue:has(#g-chant:checked):has([value="kenya"]:checked):not(:has(.chant.kenya)) .vide,
+.catalogue:has(#g-chant:checked):has([value="maroc"]:checked):not(:has(.chant.maroc)) .vide,
+.catalogue:has(#g-chant:checked):has([value="nigeria"]:checked):not(:has(.chant.nigeria)) .vide,
+.catalogue:has(#g-chant:checked):has([value="rdc"]:checked):not(:has(.chant.rdc)) .vide,
+.catalogue:has(#g-chant:checked):has([value="senegal"]:checked):not(:has(.chant.senegal)) .vide,
+.catalogue:has(#g-prod:checked):has([value="afrique-du-sud"]:checked):not(:has(.prod.afrique-du-sud)) .vide,
+.catalogue:has(#g-prod:checked):has([value="cameroun"]:checked):not(:has(.prod.cameroun)) .vide,
+.catalogue:has(#g-prod:checked):has([value="cote-ivoire"]:checked):not(:has(.prod.cote-ivoire)) .vide,
+.catalogue:has(#g-prod:checked):has([value="ghana"]:checked):not(:has(.prod.ghana)) .vide,
+.catalogue:has(#g-prod:checked):has([value="kenya"]:checked):not(:has(.prod.kenya)) .vide,
+.catalogue:has(#g-prod:checked):has([value="maroc"]:checked):not(:has(.prod.maroc)) .vide,
+.catalogue:has(#g-prod:checked):has([value="nigeria"]:checked):not(:has(.prod.nigeria)) .vide,
+.catalogue:has(#g-prod:checked):has([value="rdc"]:checked):not(:has(.prod.rdc)) .vide,
+.catalogue:has(#g-prod:checked):has([value="senegal"]:checked):not(:has(.prod.senegal)) .vide,
+.catalogue:has(#g-dj:checked):has([value="afrique-du-sud"]:checked):not(:has(.dj.afrique-du-sud)) .vide,
+.catalogue:has(#g-dj:checked):has([value="cameroun"]:checked):not(:has(.dj.cameroun)) .vide,
+.catalogue:has(#g-dj:checked):has([value="cote-ivoire"]:checked):not(:has(.dj.cote-ivoire)) .vide,
+.catalogue:has(#g-dj:checked):has([value="ghana"]:checked):not(:has(.dj.ghana)) .vide,
+.catalogue:has(#g-dj:checked):has([value="kenya"]:checked):not(:has(.dj.kenya)) .vide,
+.catalogue:has(#g-dj:checked):has([value="maroc"]:checked):not(:has(.dj.maroc)) .vide,
+.catalogue:has(#g-dj:checked):has([value="nigeria"]:checked):not(:has(.dj.nigeria)) .vide,
+.catalogue:has(#g-dj:checked):has([value="rdc"]:checked):not(:has(.dj.rdc)) .vide,
+.catalogue:has(#g-dj:checked):has([value="senegal"]:checked):not(:has(.dj.senegal)) .vide,
 .catalogue:has(#s-drill:checked):has(#x-5:checked):not(:has(.drill.x5)) .vide,
 .catalogue:has(#s-drill:checked):has(#x-8:checked):not(:has(.drill.x8)) .vide,
 .catalogue:has(#s-afrobeat:checked):has(#x-5:checked):not(:has(.afrobeat.x5)) .vide,
 .catalogue:has(#s-afrobeat:checked):has(#x-8:checked):not(:has(.afrobeat.x8)) .vide,
 .catalogue:has(#s-rap:checked):has(#x-5:checked):not(:has(.rap.x5)) .vide,
 .catalogue:has(#s-rap:checked):has(#x-8:checked):not(:has(.rap.x8)) .vide,
-.catalogue:has(#s-mbole:checked):has(#x-5:checked):not(:has(.mbole.x5)) .vide,
-.catalogue:has(#s-mbole:checked):has(#x-8:checked):not(:has(.mbole.x8)) .vide,
+.catalogue:has(#s-ndombolo:checked):has(#x-5:checked):not(:has(.ndombolo.x5)) .vide,
+.catalogue:has(#s-ndombolo:checked):has(#x-8:checked):not(:has(.ndombolo.x8)) .vide,
 .catalogue:has(#s-rnb:checked):has(#x-5:checked):not(:has(.rnb.x5)) .vide,
 .catalogue:has(#s-rnb:checked):has(#x-8:checked):not(:has(.rnb.x8)) .vide,
 .catalogue:has(#s-amapiano:checked):has(#x-5:checked):not(:has(.amapiano.x5)) .vide,
@@ -363,12 +381,13 @@ body:has(#b10:checked) .p10, body:has(#b11:checked) .p11, body:has(#b12:checked)
 .licences label > span:nth-child(2) { flex: 1; line-height: 1.3; }
 .licences small { display: block; color: var(--gris); font-size: .9rem; }
 .prix-licence { white-space: nowrap; }
-.paiements { display: grid; grid-template-columns: 1.2fr 1.1fr .8fr; gap: 8px; }
+.paiements { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; }
 .paiements label { position: relative; display: grid; place-items: center; min-height: 48px; padding: 4px 8px; border: 1px solid var(--ligne); border-radius: 4px; font-weight: 600; text-align: center; line-height: 1.15; cursor: pointer; transition: background .15s, color .15s; }
 .paiements label:hover { border-color: var(--blanc); }
 .paiements label:has(:checked) { background: var(--blanc); color: var(--noir); border-color: var(--blanc); }
 .btn-payer { gap: .35em; min-height: 60px; font-size: 1.15rem; }
 .achat-note { color: var(--gris); font-size: .95rem; }
+.paiements small { display: block; font-weight: 400; font-size: .85rem; }
 /* La carte paie en euros, le Mobile Money en FCFA */
 .achat .euro, .achat:has(#p-carte:checked) .fcfa, .btn-payer span { display: none; }
 .achat:has(#p-carte:checked) .prix-licence .euro { display: inline; }
@@ -413,8 +432,59 @@ details p { color: var(--gris); max-width: 62ch; padding-bottom: 24px; }
 .pied li a:hover { color: var(--blanc); }
 .mentions { grid-column: 1 / -1; border-top: 1px solid var(--ligne); padding-top: 20px; font-size: .9rem; max-width: none !important; }
 
-/* ---------- Page provisoire ---------- */
-.provisoire { min-height: 100svh; display: grid; place-content: center; justify-items: start; gap: 24px; padding: var(--marge); }
+/* ---------- Inscription, connexion, première page ---------- */
+.entree { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100svh - 65px); }
+.entree-photo { position: relative; overflow: hidden; background: var(--bitume); }
+.entree-photo img { position: absolute; inset: 0; object-position: 50% 25%; transition: opacity .35s; }
+.entree-corps { align-self: center; width: 100%; max-width: 680px; padding: clamp(20px, 4svh, 56px) var(--marge) clamp(20px, 4svh, 56px) clamp(24px, 4vw, 72px); }
+.entree h1 { font-size: min(8.6vw, 13svh, 8.5rem); line-height: .9; margin-bottom: clamp(16px, 3.4svh, 36px); }
+.entree h1 span { display: block; width: fit-content; transform-origin: 0 100%; }
+.entree h1 span + span { color: var(--orange); }
+.entree form { display: grid; gap: clamp(14px, 2.6svh, 24px); }
+.entree legend, .champ > label { display: block; margin-bottom: 8px; padding: 0; font-size: 1.1rem; font-weight: 700; }
+.entree legend small { font-weight: 400; font-size: .95rem; color: var(--gris); }
+.entree-note { color: var(--gris); font-size: .95rem; max-width: 52ch; }
+.entree-note .lien { color: var(--blanc); }
+.entree .btn { width: 100%; font: inherit; font-weight: 700; border: 0; cursor: pointer; }
+.entree .btn-google { gap: 12px; background: #fff; color: #1f1f1f; }
+.btn-google:hover { background: #ece7e2; }
+.roles-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.roles-choix label { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; border: 1px solid var(--ligne); border-radius: 4px; line-height: 1.25; cursor: pointer; transition: border-color .15s, background .15s; }
+.roles-choix label:hover { border-color: var(--blanc); }
+.roles-choix label:has(:checked) { border-color: var(--orange); background: rgb(255 106 43 / .12); }
+.roles-choix input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--orange); }
+.roles-choix small { display: block; color: var(--gris); font-size: .9rem; }
+/* Sans rôle coché, le bouton Google laisse place à une consigne */
+.btn-attente { display: none; background: var(--bitume-2); color: var(--gris); }
+.entree .btn-attente { cursor: not-allowed; }
+form:has(.roles-choix):not(:has(.roles-choix :checked)) .btn-attente { display: inline-flex; }
+form:has(.roles-choix):not(:has(.roles-choix :checked)) .btn-google { display: none; }
+/* Échec de Google : visible quand l'adresse finit par #erreur */
+.entree-erreur { display: none; padding: 12px 14px; border: 1px solid #ffb199; border-radius: 4px; color: #ffb199; scroll-margin-top: 50vh; }
+.entree-erreur:target, .entree-erreur.visible { display: block; }
+.entree .btn-google:disabled { background: #cfc8c1; cursor: progress; }
+.personne { display: flex; align-items: center; gap: 12px; margin: clamp(12px, 2.4svh, 20px) 0; }
+.personne[hidden] { display: none; }
+.personne img { width: 44px; height: 44px; border-radius: 50%; flex: none; }
+.personne p { flex: 1; min-width: 0; line-height: 1.3; overflow-wrap: anywhere; }
+.personne small { display: block; color: var(--gris); font-size: .9rem; }
+.personne button { padding: 0; border: 0; background: none; color: var(--blanc); font: inherit; font-weight: 600; cursor: pointer; }
+.entree .accord { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 0; font-size: 1rem; font-weight: 400; line-height: 1.35; cursor: pointer; }
+.accord input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--orange); }
+.suite { margin-top: clamp(16px, 3svh, 28px); border-top: 1px solid var(--ligne); }
+.suite a { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 64px; padding: 8px 0; border-bottom: 1px solid var(--ligne); line-height: 1.3; }
+.suite small { grid-row: 2; color: var(--gris); font-size: .95rem; }
+.suite .icone { grid-area: 1 / 2 / 3 / 3; color: var(--orange); transition: translate .2s var(--sortie); }
+.suite a:hover b { color: var(--orange-vif); }
+.suite a:hover .icone { translate: 4px; }
+/* La photo suit le rôle choisi ; l'artiste s'affiche par défaut */
+.entree:has(#r-artiste) .entree-photo img:not(.artiste) { opacity: 0; }
+.entree:has(#r-beatmaker:checked) .entree-photo img.beatmaker, .entree:has(#r-studio:checked) .entree-photo img.studio, .entree:has(#r-public:checked) .entree-photo img.public { opacity: 1; }
+.champ input[type="text"], .champ select { width: 100%; min-height: 52px; padding: 0 14px; border: 1px solid #857a70; border-radius: 4px; background: var(--bitume); color: var(--blanc); font: inherit; }
+.champ .filtres { flex-wrap: wrap; }
+.champ-erreur { display: none; margin-top: 6px; color: #ffb199; font-size: .95rem; }
+.champ :user-invalid { border-color: #ffb199; }
+.champ:has(:user-invalid) .champ-erreur { display: block; }
 
 /* ---------- Tablette ---------- */
 @media (max-width: 1020px) {
@@ -430,6 +500,11 @@ details p { color: var(--gris); max-width: 62ch; padding-bottom: 24px; }
   .etape > .affiche { grid-column: 1 / -1; }
   .aplat-grille, .questions { grid-template-columns: minmax(0, 1fr); }
   .catalogue-tete { grid-template-columns: minmax(0, 1fr); }
+  .entree { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .entree-photo { height: 34svh; }
+  .entree-photo::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, var(--noir)); }
+  .entree-corps { position: relative; max-width: 720px; margin: -72px auto 0; padding: 0 var(--marge) 40px; }
+  .entree h1 { font-size: min(17vw, 12svh, 8rem); }
   .catalogue .beats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ticket { max-width: 520px; width: 100%; }
   .roles { flex-direction: column; height: auto; }
@@ -485,6 +560,9 @@ details p { color: var(--gris); max-width: 62ch; padding-bottom: 24px; }
   .nav-fin .lien { display: none; }
   .beats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
   .catalogue h1 { font-size: min(19vw, 8rem); }
+  .personne { flex-wrap: wrap; gap: 4px 12px; }
+  .personne p { flex-basis: calc(100% - 56px); }
+  .personne button { margin-left: 56px; }
   .catalogue .beats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catalogue-filtres .filtres { flex-wrap: nowrap; }
   .tout-voir { width: 100%; margin-top: 28px; }
@@ -541,6 +619,11 @@ main { overflow-x: clip; } /* le zoom des titres ne doit pas élargir la page */
   .heros-photo img { animation: avance-photo 6s var(--sortie) calc(var(--temps) * 1.5) backwards; transform-origin: 55% 25%; }
   .heros-bas .intro { animation: monte .4s var(--sortie) calc(var(--temps) * 2.5) backwards; }
   .heros-bas .actions { animation: monte .4s var(--sortie) calc(var(--temps) * 3) backwards; }
+
+  /* Inscription : premier mot claqué, second peint, puis le formulaire */
+  .entree h1 span { animation: claque .35s var(--sortie) backwards; }
+  .entree h1 span + span { animation: peint .5s var(--sortie) calc(var(--temps) * .75) backwards; }
+  .entree form, .entree-corps > .intro, .suite { animation: monte .4s var(--sortie) calc(var(--temps) * 1) backwards; }
 
   /* Catalogues : le titre claque ligne par ligne */
   .catalogue h1 span { width: fit-content; transform-origin: 0 100%; animation: claque .35s var(--sortie) backwards; }
