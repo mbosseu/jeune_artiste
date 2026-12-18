@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b0a">
+<title>Tous les beats | Jeune Artiste</title>
+<meta name="description" content="Drill, afrobeat, rap, mbolé, R&amp;B, amapiano : écoute les beats de Jeune Artiste et filtre par genre ou par prix, dès 4 000 FCFA.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tous les beats">
+<meta property="og:description" content="Écoute, choisis ta licence, paie en Mobile Money ou par carte.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff6a2b'%3E%3Cpath d='M2 9h4v6H2zM8 3h4v18H8zM14 7h4v10h-4zM20 10h3v4h-3z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="nav verre">
+  <a class="logo affiche" href="index.html" aria-label="Jeune Artiste, accueil"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h4v6H2zM8 3h4v18H8zM14 7h4v10h-4zM20 10h3v4h-3z"/></svg>Jeune Artiste</a>
+  <nav class="nav-liens" aria-label="Menu principal">
+    <a href="talents.html">Talents</a>
+    <a href="beats.html" aria-current="page">Beats</a>
+    <a href="index.html#vendre">Beatmakers</a>
+    <a href="index.html#defis">Défis</a>
+    <a href="index.html#studio">Studio</a>
+  </nav>
+  <div class="nav-fin">
+    <a class="lien" href="inscription.html">Se connecter</a>
+    <a class="btn btn-ligne btn-petit" href="inscription.html">S'inscrire</a>
+  </div>
+</header>
+
+<nav class="dock verre" aria-label="Menu mobile">
+  <a href="talents.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Talents</a>
+  <a href="beats.html" aria-current="page"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Beats</a>
+  <a href="index.html#defis"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>Défis</a>
+  <a href="index.html#studio"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16M4 9h4M10 15h4M16 8h4"/></svg>Studio</a>
+</nav>
+
+<main id="contenu">
+  <section class="section catalogue" aria-labelledby="t-catalogue">
+    <form class="catalogue-tete" id="filtres" action="beats.html">
+      <div>
+        <h1 id="t-catalogue"><span>Tous</span> <span>les beats</span></h1>
+        <p class="intro">Appuie sur une pochette pour écouter. Chaque beat est vendu avec son contrat.</p>
+      </div>
+      <div class="catalogue-filtres">
+        <fieldset>
+          <legend>Genre</legend>
+          <div class="filtres">
+            <label><input class="cache" type="radio" name="genre" id="s-tout" checked>Tous</label>
+            <label><input class="cache" type="radio" name="genre" id="s-drill">Drill</label>
+            <label><input class="cache" type="radio" name="genre" id="s-afrobeat">Afrobeat</label>
+            <label><input class="cache" type="radio" name="genre" id="s-rap">Rap</label>
+            <label><input class="cache" type="radio" name="genre" id="s-mbole">Mbolé</label>
+            <label><input class="cache" type="radio" name="genre" id="s-rnb">R&amp;B</label>
+            <label><input class="cache" type="radio" name="genre" id="s-amapiano">Amapiano</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Prix de départ</legend>
+          <div class="filtres">
+            <label><input class="cache" type="radio" name="prix" id="x-tout" checked>Tous</label>
+            <label><input class="cache" type="radio" name="prix" id="x-5">5 000 FCFA et moins</label>
+            <label><input class="cache" type="radio" name="prix" id="x-8">8 000 FCFA et moins</label>
+          </div>
+        </fieldset>
+      </div>
+    </form>
+    <ul class="beats">
+      <li class="beat drill x8">
+        <label class="pochette">
+          <input class="cache choix-beat" type="radio" name="beat" id="b1" aria-label="Écouter Bloc 9, Nord Makers">
+          <img src="images/beat-bloc-9.webp" width="560" height="560" fetchpriority="high" decoding="async" alt="Silhouette d'un rappeur au micro devant une fumée rouge">
+          <span class="sticker affiche">Drill</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2><a class="vers-page" href="bloc-9.html">Bloc 9<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2><p class="nb">Nord Makers · 142 BPM</p></div><p class="prix nb"><small>dès</small> 7 000 FCFA</p></div>
+      </li>
+      <li class="beat afrobeat x5 x8">
+        <label class="pochette">
+          <input class="cache choix-beat" type="radio" name="beat" id="b2" aria-label="Écouter Dernier taxi, Kolo Prod">
+          <img src="images/beat-dernier-taxi.webp" width="560" height="560"  decoding="async" alt="Minibus jaunes arrêtés dans une rue de Lagos, la nuit">
+          <span class="sticker affiche">Afrobeat</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Dernier taxi</h2><p class="nb">Kolo Prod · 104 BPM</p></div><p class="prix nb"><small>dès</small> 5 000 FCFA</p></div>
+      </li>
+      <li class="beat rnb x8">
+        <label class="pochette">
+          <input class="cache choix-beat" type="radio" name="beat" id="b3" aria-label="Écouter Siège arrière, Kolo Prod">
+          <img src="images/beat-siege-arriere.webp" width="560" height="560"  decoding="async" alt="Sièges vides d'une rame de métro sous une lumière turquoise">
+          <span class="sticker affiche">R&amp;B</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Siège arrière</h2><p class="nb">Kolo Prod · 84 BPM</p></div><p class="prix nb"><small>dès</small> 8 000 FCFA</p></div>
+      </li>
+      <li class="beat mbole x5 x8">
+        <label class="pochette">
+          <input class="cache choix-beat" type="radio" name="beat" id="b4" aria-label="Écouter Fumée, Zang Beats">
+          <img src="images/beat-fumee.webp" width="560" height="560"  decoding="async" alt="Deux rappeurs en silhouette dans une fumée orange">
+          <span class="sticker affiche">Mbolé</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Fumée</h2><p class="nb">Zang Beats · 118 BPM</p></div><p class="prix nb"><small>dès</small> 5 000 FCFA</p></div>
+      </li>
+      <li class="beat rap x5 x8">
+        <label class="pochette">
+          <input class="cache choix-beat" type="radio" name="beat" id="b5" aria-label="Écouter Sans frein, Nord Makers">
+          <img src="images/beat-sans-frein.webp" width="560" height="560" loading="lazy" decoding="async" alt="Traînées de phares sur une avenue, la nuit">
+          <span class="sticker affiche">Rap</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Sans frein</h2><p class="nb">Nord Makers · 96 BPM</p></div><p class="prix nb"><small>dès</small> 5 000 FCFA</p></div>
+      </li>
+      <li class="beat amapiano">
+        <label class="pochette">
+          <input class="cache choix-beat" type="radio" name="beat" id="b6" aria-label="Écouter Zone rouge, Zang Beats">
+          <img src="images/beat-zone-rouge.webp" width="560" height="560" loading="lazy" decoding="async" alt="Couloir baigné d'une lumière rouge avec une enseigne au néon">
+          <span class="sticker affiche">Amapiano</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Zone rouge</h2><p class="nb">Zang Beats · 112 BPM</p></div><p class="prix nb"><small>dès</small> 10 000 FCFA</p></div>
+      </li>
+      <li class="beat drill x8">
+        <label class="pochette">
+          <input class="cache choix-beat" type="radio" name="beat" id="b7" aria-label="Écouter Rond-point, Nord Makers">
+          <img src="images/beat-rond-point.webp" width="560" height="560" loading="lazy" decoding="async" alt="Tunnel rond éclairé en rouge et bleu dans le noir">
+          <span class="sticker affiche">Drill</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Rond-point</h2><p class="nb">Nord Makers · 140 BPM</p></div><p class="prix nb"><small>dès</small> 7 000 FCFA</p></div>
+      </li>
+      <li class="beat afrobeat">
+        <label class="pochette">
+          <input class="cache choix-beat" type="radio" name="beat" id="b8" aria-label="Écouter Néon, Kolo Prod">
+          <img src="images/beat-neon.webp" width="560" height="560" loading="lazy" decoding="async" alt="Escalier bordé de néons rouges et violets">
+          <span class="sticker affiche">Afrobeat</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Néon</h2><p class="nb">Kolo Prod · 108 BPM</p></div><p class="prix nb"><small>dès</small> 12 000 FCFA</p></div>
+      </li>
+      <li class="beat rap x8">
+        <label class="pochette">
+          <input class="cache choix-beat" type="radio" name="beat" id="b9" aria-label="Écouter Sous le pont, Kolo Prod">
+          <img src="images/beat-sous-le-pont.webp" width="560" height="560" loading="lazy" decoding="async" alt="Passant dans un tunnel couvert de graffitis">
+          <span class="sticker affiche">Rap</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Sous le pont</h2><p class="nb">Kolo Prod · 92 BPM</p></div><p class="prix nb"><small>dès</small> 6 000 FCFA</p></div>
+      </li>
+      <li class="beat mbole x5 x8">
+        <label class="pochette">
+          <input class="cache choix-beat" type="radio" name="beat" id="b10" aria-label="Écouter Gare routière, Zang Beats">
+          <img src="images/beat-gare-routiere.webp" width="560" height="560" loading="lazy" decoding="async" alt="Minibus blanc aux phares allumés dans une gare routière, la nuit">
+          <span class="sticker affiche">Mbolé</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Gare routière</h2><p class="nb">Zang Beats · 122 BPM</p></div><p class="prix nb"><small>dès</small> 4 000 FCFA</p></div>
+      </li>
+      <li class="beat drill">
+        <label class="pochette">
+          <input class="cache choix-beat" type="radio" name="beat" id="b11" aria-label="Écouter Couvre-feu, Nord Makers">
+          <img src="images/beat-couvre-feu.webp" width="560" height="560" loading="lazy" decoding="async" alt="Ruelle orange éclairée par des lampadaires, la nuit">
+          <span class="sticker affiche">Drill</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Couvre-feu</h2><p class="nb">Nord Makers · 144 BPM</p></div><p class="prix nb"><small>dès</small> 9 000 FCFA</p></div>
+      </li>
+      <li class="beat rnb">
+        <label class="pochette">
+          <input class="cache choix-beat" type="radio" name="beat" id="b12" aria-label="Écouter Dernière marche, Kolo Prod">
+          <img src="images/beat-derniere-marche.webp" width="560" height="560" loading="lazy" decoding="async" alt="Escalier de métro vide sous des tubes rouges">
+          <span class="sticker affiche">R&amp;B</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Dernière marche</h2><p class="nb">Kolo Prod · 78 BPM</p></div><p class="prix nb"><small>dès</small> 9 000 FCFA</p></div>
+      </li>
+    </ul>
+    <div class="vide">
+      <h2>Rien à ce prix</h2>
+      <p class="intro">Aucun beat de ce genre dans ce budget pour l'instant.</p>
+      <button class="btn btn-plein" type="reset" form="filtres">Tout afficher</button>
+    </div>
+    <p class="compte"><b class="nb"></b> sur 12 beats <button class="lien" type="reset" form="filtres">Effacer les filtres</button></p>
+  </section>
+
+  <section class="aplat orange" aria-labelledby="t-bande">
+    <div class="aplat-grille une-colonne">
+      <div>
+        <h2 id="t-bande"><span class="ligne-titre">Tu fais</span> <span class="ligne-titre">des beats ?</span></h2>
+        <p class="intro">Mets-les en vente ici. Tu fixes tes prix et tes licences.</p>
+        <a class="btn btn-noir" href="index.html#vendre">Voir combien je gagne</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div><span class="logo affiche"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h4v6H2zM8 3h4v18H8zM14 7h4v10h-4zM20 10h3v4h-3z"/></svg>Jeune Artiste</span><p>La plateforme des artistes émergents d'Afrique francophone.</p></div>
+  <div><h3>Découvrir</h3><ul><li><a href="talents.html">Talents</a></li><li><a href="index.html#defis">Défis</a></li><li><a href="beats.html">Beats</a></li></ul></div>
+  <div><h3>Participer</h3><ul><li><a href="inscription.html">Créer ma page</a></li><li><a href="index.html#vendre">Vendre mes beats</a></li><li><a href="index.html#studio">Studio en ligne</a></li><li><a href="index.html#questions">Questions</a></li></ul></div>
+  <p class="mentions">Maquette : les beats, les beatmakers et les prix sont des exemples. Photos : Pexels.</p>
+</footer>
+
+<aside class="lecteur verre" aria-label="Lecteur">
+  <input class="cache" type="radio" name="beat" id="b0" checked aria-label="Fermer le lecteur">
+  <div class="piste p1">
+    <img src="images/beat-bloc-9.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Bloc 9</b><span>Nord Makers</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="bloc-9.html">7 000 FCFA</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p2">
+    <img src="images/beat-dernier-taxi.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Dernier taxi</b><span>Kolo Prod</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">5 000 FCFA</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p3">
+    <img src="images/beat-siege-arriere.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Siège arrière</b><span>Kolo Prod</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">8 000 FCFA</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p4">
+    <img src="images/beat-fumee.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Fumée</b><span>Zang Beats</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">5 000 FCFA</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p5">
+    <img src="images/beat-sans-frein.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Sans frein</b><span>Nord Makers</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">5 000 FCFA</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p6">
+    <img src="images/beat-zone-rouge.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Zone rouge</b><span>Zang Beats</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">10 000 FCFA</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p7">
+    <img src="images/beat-rond-point.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Rond-point</b><span>Nord Makers</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">7 000 FCFA</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p8">
+    <img src="images/beat-neon.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Néon</b><span>Kolo Prod</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">12 000 FCFA</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p9">
+    <img src="images/beat-sous-le-pont.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Sous le pont</b><span>Kolo Prod</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">6 000 FCFA</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p10">
+    <img src="images/beat-gare-routiere.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Gare routière</b><span>Zang Beats</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">4 000 FCFA</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p11">
+    <img src="images/beat-couvre-feu.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Couvre-feu</b><span>Nord Makers</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">9 000 FCFA</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p12">
+    <img src="images/beat-derniere-marche.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Dernière marche</b><span>Kolo Prod</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">9 000 FCFA</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+</aside>
+</body>
+</html>

@@ -6,7 +6,7 @@ Usage gratuit, modification autorisée, crédit facultatif. Interdit : laisser c
 | Fichier | Emplacement | Profil de l'auteur | Page |
 |---|---|---|---|
 | heros-900 / 1600 | Héros | @aj-collins-artistry-1772576281 | https://www.pexels.com/photo/33676168/ |
-| beatmaker-900 | Pour qui | @anthonyshkraba-production | https://www.pexels.com/photo/8412347/ |
+| beatmaker-900, talent-nord | Pour qui | @anthonyshkraba-production | https://www.pexels.com/photo/8412347/ |
 | artiste-900 | Pour qui | @anthonyshkraba-production | https://www.pexels.com/photo/8043893/ |
 | public-900 | Pour qui | @nolandlive | https://www.pexels.com/photo/23964432/ |
 | scene-1600 | Final | @athul-r-s-2150184035 | https://www.pexels.com/photo/37166326/ |
@@ -19,6 +19,20 @@ Usage gratuit, modification autorisée, crédit facultatif. Interdit : laisser c
 | talent-sango | Talent | @wolrider | https://www.pexels.com/photo/18393486/ |
 | talent-kairo | Talent | @pnw-prod | https://www.pexels.com/photo/7061988/ |
 | beat-fumee | Pochette | @trksami | https://www.pexels.com/photo/20532121/ |
+| talent-mira | Talent | @anthonyshkraba-production | https://www.pexels.com/photo/8044011/ |
+| talent-awa | Talent | @snapsbymadelin | https://www.pexels.com/photo/12664423/ |
+| talent-dex | Talent | @cottonbro | https://www.pexels.com/photo/4761572/ |
+| talent-oumi | Talent | @shkrabaanthony | https://www.pexels.com/photo/5475815/ |
+| talent-zang | Talent | @igor-justo-102944996 | https://www.pexels.com/photo/12407948/ |
+| beat-sans-frein | Pochette | @segun-jana-3882221 | https://www.pexels.com/photo/6146762/ |
+| beat-rond-point | Pochette | @matthew-heneghan-2923746 | https://www.pexels.com/photo/5130598/ |
+| beat-couvre-feu | Pochette | @laurathexplaura | https://www.pexels.com/photo/9726771/ |
+| beat-gare-routiere | Pochette | @d-athanas-902943 | https://www.pexels.com/photo/8585898/ |
+| beat-siege-arriere | Pochette | @dogu-tuncer-339534179 | https://www.pexels.com/photo/14924233/ |
+| beat-sous-le-pont | Pochette | @stelios-117223391 | https://www.pexels.com/photo/38973827/ |
+| beat-zone-rouge | Pochette | @mitchel3uo | https://www.pexels.com/photo/6998682/ |
+| beat-derniere-marche | Pochette | @wizarto | https://www.pexels.com/photo/14604968/ |
+| beat-neon | Pochette | @bence-lengyel-1721287 | https://www.pexels.com/photo/3280178/ |
 
 Les pochettes sont des exemples : elles seront remplacées par celles des beatmakers. Les talents aussi : il faudra de vrais artistes, avec leur accord, avant la mise en ligne.
 Police : Archivo (Google Fonts, licence OFL).

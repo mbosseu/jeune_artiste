@@ -126,7 +126,8 @@ body:has(.choix-beat:checked) .lecteur { translate: -50% 0; visibility: visible;
 .piste { display: none; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.4fr) auto 44px; align-items: center; gap: 16px; }
 body:has(#b1:checked) .p1, body:has(#b2:checked) .p2, body:has(#b3:checked) .p3,
 body:has(#b4:checked) .p4, body:has(#b5:checked) .p5, body:has(#b6:checked) .p6,
-body:has(#b7:checked) .p7, body:has(#b8:checked) .p8, body:has(#b9:checked) .p9 { display: grid; }
+body:has(#b7:checked) .p7, body:has(#b8:checked) .p8, body:has(#b9:checked) .p9,
+body:has(#b10:checked) .p10, body:has(#b11:checked) .p11, body:has(#b12:checked) .p12 { display: grid; }
 .piste img { width: 56px; height: 56px; border-radius: 4px; }
 .piste b, .piste span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .piste span { color: var(--gris); font-size: .9rem; }
@@ -247,6 +248,97 @@ body:has(#b7:checked) .p7, body:has(#b8:checked) .p8, body:has(#b9:checked) .p9 
 .voisins .beat-infos b { display: block; font-size: 1.25rem; }
 .voisins .beat-infos small { color: var(--gris); font-size: .95rem; }
 
+/* ---------- Catalogues : tous les talents, tous les beats ---------- */
+.catalogue { display: flex; flex-direction: column; padding-top: clamp(28px, 4vw, 56px); }
+.catalogue-tete { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 24px clamp(32px, 6vw, 96px); margin-bottom: 20px; }
+.catalogue h1 { font-size: min(9vw, 22svh, 9rem); line-height: .88; }
+.catalogue h1 span { display: block; }
+.catalogue:has(#g-tout) h1 { line-height: 1.02; } /* place pour l'accent de « scène » */
+.catalogue h1 span + span { color: var(--orange); }
+.catalogue-tete .intro { margin-top: 16px; max-width: 38ch; }
+.catalogue-filtres { display: grid; gap: 16px; min-width: 0; }
+.catalogue-filtres fieldset { min-width: 0; }
+.catalogue-filtres legend { margin-bottom: 8px; padding: 0; color: var(--gris); font-weight: 600; }
+.catalogue-filtres .filtres { flex-wrap: wrap; }
+.catalogue .beats { order: 3; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: total; }
+.catalogue .beat { counter-increment: total; }
+/* Le nombre se compte tout seul : une carte cachée ne compte pas */
+.catalogue .beat-infos h2 { font-size: 1.25rem; font-stretch: 100%; font-weight: 700; text-transform: none; line-height: inherit; letter-spacing: 0; word-spacing: 0; }
+.compte { order: 2; display: flex; align-items: center; gap: .35em; min-height: 44px; margin-bottom: 16px; color: var(--gris); }
+.compte b { color: var(--blanc); }
+.compte b::before { content: counter(total); }
+.compte button, .vide button { font: inherit; font-weight: 700; border: 0; cursor: pointer; }
+.compte button { margin-left: auto; padding: 0; border: 0; background: none; color: var(--blanc); visibility: hidden; }
+.catalogue:has(.filtres label:not(:first-child) :checked) .compte button { visibility: visible; }
+.vide { order: 4; display: none; justify-items: start; gap: 16px; padding: clamp(32px, 6vw, 72px) 0; }
+.catalogue:has(#g-rap:checked) .beat:not(.rap),
+.catalogue:has(#g-chant:checked) .beat:not(.chant),
+.catalogue:has(#g-prod:checked) .beat:not(.prod),
+.catalogue:has(#g-dj:checked) .beat:not(.dj),
+.catalogue:has(#v-douala:checked) .beat:not(.douala),
+.catalogue:has(#v-yaounde:checked) .beat:not(.yaounde),
+.catalogue:has(#v-bafoussam:checked) .beat:not(.bafoussam),
+.catalogue:has(#v-garoua:checked) .beat:not(.garoua),
+.catalogue:has(#v-buea:checked) .beat:not(.buea),
+.catalogue:has(#v-maroua:checked) .beat:not(.maroua),
+.catalogue:has(#s-drill:checked) .beat:not(.drill),
+.catalogue:has(#s-afrobeat:checked) .beat:not(.afrobeat),
+.catalogue:has(#s-rap:checked) .beat:not(.rap),
+.catalogue:has(#s-mbole:checked) .beat:not(.mbole),
+.catalogue:has(#s-rnb:checked) .beat:not(.rnb),
+.catalogue:has(#s-amapiano:checked) .beat:not(.amapiano),
+.catalogue:has(#x-5:checked) .beat:not(.x5),
+.catalogue:has(#x-8:checked) .beat:not(.x8) { display: none; }
+/* Aucun résultat pour ce couple de filtres */
+.catalogue:has(#g-rap:checked):has(#v-douala:checked):not(:has(.rap.douala)) .vide,
+.catalogue:has(#g-rap:checked):has(#v-yaounde:checked):not(:has(.rap.yaounde)) .vide,
+.catalogue:has(#g-rap:checked):has(#v-bafoussam:checked):not(:has(.rap.bafoussam)) .vide,
+.catalogue:has(#g-rap:checked):has(#v-garoua:checked):not(:has(.rap.garoua)) .vide,
+.catalogue:has(#g-rap:checked):has(#v-buea:checked):not(:has(.rap.buea)) .vide,
+.catalogue:has(#g-rap:checked):has(#v-maroua:checked):not(:has(.rap.maroua)) .vide,
+.catalogue:has(#g-chant:checked):has(#v-douala:checked):not(:has(.chant.douala)) .vide,
+.catalogue:has(#g-chant:checked):has(#v-yaounde:checked):not(:has(.chant.yaounde)) .vide,
+.catalogue:has(#g-chant:checked):has(#v-bafoussam:checked):not(:has(.chant.bafoussam)) .vide,
+.catalogue:has(#g-chant:checked):has(#v-garoua:checked):not(:has(.chant.garoua)) .vide,
+.catalogue:has(#g-chant:checked):has(#v-buea:checked):not(:has(.chant.buea)) .vide,
+.catalogue:has(#g-chant:checked):has(#v-maroua:checked):not(:has(.chant.maroua)) .vide,
+.catalogue:has(#g-prod:checked):has(#v-douala:checked):not(:has(.prod.douala)) .vide,
+.catalogue:has(#g-prod:checked):has(#v-yaounde:checked):not(:has(.prod.yaounde)) .vide,
+.catalogue:has(#g-prod:checked):has(#v-bafoussam:checked):not(:has(.prod.bafoussam)) .vide,
+.catalogue:has(#g-prod:checked):has(#v-garoua:checked):not(:has(.prod.garoua)) .vide,
+.catalogue:has(#g-prod:checked):has(#v-buea:checked):not(:has(.prod.buea)) .vide,
+.catalogue:has(#g-prod:checked):has(#v-maroua:checked):not(:has(.prod.maroua)) .vide,
+.catalogue:has(#g-dj:checked):has(#v-douala:checked):not(:has(.dj.douala)) .vide,
+.catalogue:has(#g-dj:checked):has(#v-yaounde:checked):not(:has(.dj.yaounde)) .vide,
+.catalogue:has(#g-dj:checked):has(#v-bafoussam:checked):not(:has(.dj.bafoussam)) .vide,
+.catalogue:has(#g-dj:checked):has(#v-garoua:checked):not(:has(.dj.garoua)) .vide,
+.catalogue:has(#g-dj:checked):has(#v-buea:checked):not(:has(.dj.buea)) .vide,
+.catalogue:has(#g-dj:checked):has(#v-maroua:checked):not(:has(.dj.maroua)) .vide,
+.catalogue:has(#s-drill:checked):has(#x-5:checked):not(:has(.drill.x5)) .vide,
+.catalogue:has(#s-drill:checked):has(#x-8:checked):not(:has(.drill.x8)) .vide,
+.catalogue:has(#s-afrobeat:checked):has(#x-5:checked):not(:has(.afrobeat.x5)) .vide,
+.catalogue:has(#s-afrobeat:checked):has(#x-8:checked):not(:has(.afrobeat.x8)) .vide,
+.catalogue:has(#s-rap:checked):has(#x-5:checked):not(:has(.rap.x5)) .vide,
+.catalogue:has(#s-rap:checked):has(#x-8:checked):not(:has(.rap.x8)) .vide,
+.catalogue:has(#s-mbole:checked):has(#x-5:checked):not(:has(.mbole.x5)) .vide,
+.catalogue:has(#s-mbole:checked):has(#x-8:checked):not(:has(.mbole.x8)) .vide,
+.catalogue:has(#s-rnb:checked):has(#x-5:checked):not(:has(.rnb.x5)) .vide,
+.catalogue:has(#s-rnb:checked):has(#x-8:checked):not(:has(.rnb.x8)) .vide,
+.catalogue:has(#s-amapiano:checked):has(#x-5:checked):not(:has(.amapiano.x5)) .vide,
+.catalogue:has(#s-amapiano:checked):has(#x-8:checked):not(:has(.amapiano.x8)) .vide { display: grid; }
+[aria-current="page"] { color: var(--orange-vif); }
+.tout-voir { margin-top: 40px; }
+@media (min-width: 1021px) and (max-height: 760px) { /* écran bas : les cartes montent */
+  .catalogue { padding-top: 24px; }
+  .catalogue-tete { margin-bottom: 8px; gap: 24px 48px; }
+  .catalogue h1 { font-size: min(6.4vw, 14svh); }
+  .catalogue-tete .intro { margin-top: 10px; max-width: 34ch; font-size: 1rem; }
+  .catalogue-filtres { gap: 10px; }
+  .catalogue-filtres legend { margin-bottom: 4px; }
+  .catalogue-filtres .filtres label { padding: 0 13px; }
+  .compte { margin-bottom: 8px; }
+}
+
 /* ---------- Page beat ---------- */
 .achat { display: grid; grid-template: 1fr auto / minmax(0, 1.2fr) minmax(400px, 1fr); min-height: min(calc(100svh - 65px), 1000px); }
 .achat-photo { position: relative; grid-area: 1 / 1 / 3 / 2; overflow: hidden; background: #3a0406; cursor: pointer; }
@@ -337,6 +429,8 @@ details p { color: var(--gris); max-width: 62ch; padding-bottom: 24px; }
   .etape { grid-template-columns: 1fr 1fr; }
   .etape > .affiche { grid-column: 1 / -1; }
   .aplat-grille, .questions { grid-template-columns: minmax(0, 1fr); }
+  .catalogue-tete { grid-template-columns: minmax(0, 1fr); }
+  .catalogue .beats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ticket { max-width: 520px; width: 100%; }
   .roles { flex-direction: column; height: auto; }
   .role, .role:hover, .role:focus-within { flex: none; height: 440px; }
@@ -390,10 +484,14 @@ details p { color: var(--gris); max-width: 62ch; padding-bottom: 24px; }
   .actions, .actions .btn { width: 100%; }
   .nav-fin .lien { display: none; }
   .beats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+  .catalogue h1 { font-size: min(19vw, 8rem); }
+  .catalogue .beats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalogue-filtres .filtres { flex-wrap: nowrap; }
+  .tout-voir { width: 100%; margin-top: 28px; }
   #beats .beat:nth-child(odd):last-child { grid-column: 1 / -1; }
   #beats .beat:nth-child(odd):last-child .pochette { aspect-ratio: 16 / 10; }
   .beat-infos { display: block; padding-top: 10px; }
-  .beat-infos h3 { font-size: 1.05rem; }
+  .beat-infos h3, .catalogue .beat-infos h2 { font-size: 1.05rem; }
   .beat-infos .prix { text-align: left; margin-top: 4px; font-size: 1rem; }
   .prix small { display: inline; }
   .sticker { top: 10px; left: 10px; font-size: 1rem; }
@@ -443,6 +541,10 @@ main { overflow-x: clip; } /* le zoom des titres ne doit pas élargir la page */
   .heros-photo img { animation: avance-photo 6s var(--sortie) calc(var(--temps) * 1.5) backwards; transform-origin: 55% 25%; }
   .heros-bas .intro { animation: monte .4s var(--sortie) calc(var(--temps) * 2.5) backwards; }
   .heros-bas .actions { animation: monte .4s var(--sortie) calc(var(--temps) * 3) backwards; }
+
+  /* Catalogues : le titre claque ligne par ligne */
+  .catalogue h1 span { width: fit-content; transform-origin: 0 100%; animation: claque .35s var(--sortie) backwards; }
+  .catalogue h1 span + span { animation-delay: var(--temps); }
 
   /* Page beat : la pochette s'allume en rouge, le titre claque, l'achat suit */
   .achat-photo img { animation: rouge .8s linear backwards; }
@@ -518,6 +620,10 @@ main { overflow-x: clip; } /* le zoom des titres ne doit pas élargir la page */
 @keyframes grimpe { from { opacity: 0; transform: translateY(120%); } }
 @keyframes leve { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes colle { from { opacity: 0; transform: scale(2.2) rotate(-14deg); } 50% { opacity: 1; } 75% { transform: scale(.92); } to { transform: none; } }
+@media (prefers-reduced-motion: no-preference) { /* première rangée déjà à l'écran : elle entre sans attendre le défilement */
+  .catalogue .beat:nth-child(-n + 4) { animation: monte .4s var(--sortie) calc(var(--temps) * 1.5) backwards; animation-timeline: auto; animation-range: normal; }
+  .catalogue .beat:nth-child(-n + 4) .sticker { animation: colle-direct .35s var(--sortie) calc(var(--temps) * 2) backwards; animation-timeline: auto; animation-range: normal; }
+}
 @keyframes rouge { from { filter: brightness(0); transform: scale(1.15); } 35% { filter: brightness(1.5); } to { filter: none; transform: none; } }
 @keyframes colle-direct { from { opacity: 0; transform: scale(1.8) rotate(-12deg); } }
 @keyframes balaie { from { clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); } to { clip-path: polygon(0 0, 120% 0, 100% 100%, -20% 100%); } }

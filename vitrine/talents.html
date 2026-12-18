@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b0a">
+<title>Tous les talents | Jeune Artiste</title>
+<meta name="description" content="Rappeurs, chanteuses, beatmakers et DJ : écoute les artistes de Jeune Artiste, filtre par rôle ou par ville.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tous les talents">
+<meta property="og:description" content="Rappeurs, chanteuses, beatmakers et DJ, ville par ville.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff6a2b'%3E%3Cpath d='M2 9h4v6H2zM8 3h4v18H8zM14 7h4v10h-4zM20 10h3v4h-3z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="nav verre">
+  <a class="logo affiche" href="index.html" aria-label="Jeune Artiste, accueil"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h4v6H2zM8 3h4v18H8zM14 7h4v10h-4zM20 10h3v4h-3z"/></svg>Jeune Artiste</a>
+  <nav class="nav-liens" aria-label="Menu principal">
+    <a href="talents.html" aria-current="page">Talents</a>
+    <a href="beats.html">Beats</a>
+    <a href="index.html#vendre">Beatmakers</a>
+    <a href="index.html#defis">Défis</a>
+    <a href="index.html#studio">Studio</a>
+  </nav>
+  <div class="nav-fin">
+    <a class="lien" href="inscription.html">Se connecter</a>
+    <a class="btn btn-ligne btn-petit" href="inscription.html">S'inscrire</a>
+  </div>
+</header>
+
+<nav class="dock verre" aria-label="Menu mobile">
+  <a href="talents.html" aria-current="page"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Talents</a>
+  <a href="beats.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Beats</a>
+  <a href="index.html#defis"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg>Défis</a>
+  <a href="index.html#studio"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16M4 9h4M10 15h4M16 8h4"/></svg>Studio</a>
+</nav>
+
+<main id="contenu">
+  <section class="section catalogue" aria-labelledby="t-catalogue">
+    <form class="catalogue-tete" id="filtres" action="talents.html">
+      <div>
+        <h1 id="t-catalogue"><span>Toute</span> <span>la scène</span></h1>
+        <p class="intro">Appuie sur une photo pour écouter. Choisis un rôle ou une ville pour trouver les tiens.</p>
+      </div>
+      <div class="catalogue-filtres">
+        <fieldset>
+          <legend>Rôle</legend>
+          <div class="filtres">
+            <label><input class="cache" type="radio" name="role" id="g-tout" checked>Tous</label>
+            <label><input class="cache" type="radio" name="role" id="g-rap">Rap</label>
+            <label><input class="cache" type="radio" name="role" id="g-chant">Chant</label>
+            <label><input class="cache" type="radio" name="role" id="g-prod">Beatmakers</label>
+            <label><input class="cache" type="radio" name="role" id="g-dj">DJ</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Ville</legend>
+          <div class="filtres">
+            <label><input class="cache" type="radio" name="ville" id="v-tout" checked>Toutes</label>
+            <label><input class="cache" type="radio" name="ville" id="v-douala">Douala</label>
+            <label><input class="cache" type="radio" name="ville" id="v-yaounde">Yaoundé</label>
+            <label><input class="cache" type="radio" name="ville" id="v-bafoussam">Bafoussam</label>
+            <label><input class="cache" type="radio" name="ville" id="v-garoua">Garoua</label>
+            <label><input class="cache" type="radio" name="ville" id="v-buea">Buea</label>
+            <label><input class="cache" type="radio" name="ville" id="v-maroua">Maroua</label>
+          </div>
+        </fieldset>
+      </div>
+    </form>
+    <ul class="beats">
+      <li class="beat rap douala">
+        <label class="pochette portrait">
+          <input class="cache choix-beat" type="radio" name="beat" id="b1" aria-label="Écouter Passage de Dex Akwa">
+          <img src="images/talent-dex.webp" width="640" height="800" fetchpriority="high" decoding="async" alt="Homme accroupi dans un tunnel éclairé de vert et de rouge">
+          <span class="sticker affiche">Rappeur</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Dex Akwa</h2><p class="nb">Douala · « Passage »</p></div></div>
+      </li>
+      <li class="beat chant yaounde">
+        <label class="pochette portrait">
+          <input class="cache choix-beat" type="radio" name="beat" id="b2" aria-label="Écouter Terminus de Lyna Blu">
+          <img src="images/talent-lyna.webp" width="640" height="800"  decoding="async" alt="Femme en bombers noir et bob sur un quai de métro">
+          <span class="sticker affiche">Chanteuse</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2><a class="vers-page" href="lyna-blu.html">Lyna Blu<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2><p class="nb">Yaoundé · « Terminus »</p></div></div>
+      </li>
+      <li class="beat prod yaounde">
+        <label class="pochette portrait">
+          <input class="cache choix-beat" type="radio" name="beat" id="b3" aria-label="Écouter Fumée de Zang Beats">
+          <img src="images/talent-zang.webp" width="640" height="800"  decoding="async" alt="Homme en bonnet assis sous une lumière rouge et bleue">
+          <span class="sticker affiche">Beatmaker</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Zang Beats</h2><p class="nb">Yaoundé · « Fumée »</p></div></div>
+      </li>
+      <li class="beat dj yaounde">
+        <label class="pochette portrait">
+          <input class="cache choix-beat" type="radio" name="beat" id="b4" aria-label="Écouter Bleu électrique de Oumi K">
+          <img src="images/talent-oumi.webp" width="640" height="800"  decoding="async" alt="Femme à lunettes rondes et casque audio sous un néon bleu">
+          <span class="sticker affiche">DJ</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Oumi K</h2><p class="nb">Yaoundé · « Bleu électrique »</p></div></div>
+      </li>
+      <li class="beat rap douala">
+        <label class="pochette portrait">
+          <input class="cache choix-beat" type="radio" name="beat" id="b5" aria-label="Écouter Pleine vitesse de Ryko 237">
+          <img src="images/talent-ryko.webp" width="640" height="800" loading="lazy" decoding="async" alt="Homme en doudoune orange penché devant des lumières filantes">
+          <span class="sticker affiche">Rappeur</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Ryko 237</h2><p class="nb">Douala · « Pleine vitesse »</p></div></div>
+      </li>
+      <li class="beat chant douala">
+        <label class="pochette portrait">
+          <input class="cache choix-beat" type="radio" name="beat" id="b6" aria-label="Écouter Dis-le de Mira Sol">
+          <img src="images/talent-mira.webp" width="640" height="800" loading="lazy" decoding="async" alt="Femme en robe rouge chantant dans un micro ancien">
+          <span class="sticker affiche">Chanteuse</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Mira Sol</h2><p class="nb">Douala · « Dis-le »</p></div></div>
+      </li>
+      <li class="beat prod douala">
+        <label class="pochette portrait">
+          <input class="cache choix-beat" type="radio" name="beat" id="b7" aria-label="Écouter Néon de Kolo Prod">
+          <img src="images/talent-kolo.webp" width="640" height="800" loading="lazy" decoding="async" alt="Homme en chemise à carreaux éclairé au néon, casque autour du cou">
+          <span class="sticker affiche">Beatmaker</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Kolo Prod</h2><p class="nb">Douala · « Néon »</p></div></div>
+      </li>
+      <li class="beat chant garoua">
+        <label class="pochette portrait">
+          <input class="cache choix-beat" type="radio" name="beat" id="b8" aria-label="Écouter Après minuit de Ezra Nuit">
+          <img src="images/talent-ezra.webp" width="640" height="800" loading="lazy" decoding="async" alt="Homme en pull clair sous une lumière rouge orangé">
+          <span class="sticker affiche">Chanteur</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Ezra Nuit</h2><p class="nb">Garoua · « Après minuit »</p></div></div>
+      </li>
+      <li class="beat dj bafoussam">
+        <label class="pochette portrait">
+          <input class="cache choix-beat" type="radio" name="beat" id="b9" aria-label="Écouter Set de nuit de Sango D">
+          <img src="images/talent-sango.webp" width="640" height="800" loading="lazy" decoding="async" alt="Homme en casquette et lunettes de soleil, casque autour du cou, la nuit">
+          <span class="sticker affiche">DJ</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Sango D</h2><p class="nb">Bafoussam · « Set de nuit »</p></div></div>
+      </li>
+      <li class="beat rap buea">
+        <label class="pochette portrait">
+          <input class="cache choix-beat" type="radio" name="beat" id="b10" aria-label="Écouter Trottoir de Kaïro">
+          <img src="images/talent-kairo.webp" width="640" height="800" loading="lazy" decoding="async" alt="Homme accroupi en veste en jean devant une vitrine éclairée">
+          <span class="sticker affiche">Rappeur</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Kaïro</h2><p class="nb">Buea · « Trottoir »</p></div></div>
+      </li>
+      <li class="beat prod maroua">
+        <label class="pochette portrait">
+          <input class="cache choix-beat" type="radio" name="beat" id="b11" aria-label="Écouter Bloc 9 de Nord Makers">
+          <img src="images/talent-nord.webp" width="640" height="800" loading="lazy" decoding="async" alt="Beatmaker au casque devant une grande table de mixage">
+          <span class="sticker affiche">Beatmaker</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2><a class="vers-page" href="bloc-9.html#beatmaker">Nord Makers<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2><p class="nb">Maroua · « Bloc 9 »</p></div></div>
+      </li>
+      <li class="beat chant yaounde">
+        <label class="pochette portrait">
+          <input class="cache choix-beat" type="radio" name="beat" id="b12" aria-label="Écouter Corde raide de Awa Grave">
+          <img src="images/talent-awa.webp" width="640" height="800" loading="lazy" decoding="async" alt="Femme tenant le manche d'une basse devant son visage">
+          <span class="sticker affiche">Chanteuse</span>
+          <span class="jouer"><svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></span>
+        </label>
+        <div class="beat-infos"><div><h2>Awa Grave</h2><p class="nb">Yaoundé · « Corde raide »</p></div></div>
+      </li>
+    </ul>
+    <div class="vide">
+      <h2>La place est libre</h2>
+      <p class="intro">Personne ne tient encore ce rôle dans cette ville.</p>
+      <button class="btn btn-plein" type="reset" form="filtres">Tout afficher</button>
+    </div>
+    <p class="compte"><b class="nb"></b> sur 12 talents <button class="lien" type="reset" form="filtres">Effacer les filtres</button></p>
+  </section>
+
+  <section class="aplat orange" aria-labelledby="t-bande">
+    <div class="aplat-grille une-colonne">
+      <div>
+        <h2 id="t-bande"><span class="ligne-titre">Il manque</span> <span class="ligne-titre">ton nom</span></h2>
+        <p class="intro">Ta photo, ta ville, ton meilleur morceau : ta page rejoint la scène. C'est gratuit.</p>
+        <a class="btn btn-noir" href="inscription.html">Créer ma page</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div><span class="logo affiche"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 9h4v6H2zM8 3h4v18H8zM14 7h4v10h-4zM20 10h3v4h-3z"/></svg>Jeune Artiste</span><p>La plateforme des artistes émergents d'Afrique francophone.</p></div>
+  <div><h3>Découvrir</h3><ul><li><a href="talents.html">Talents</a></li><li><a href="index.html#defis">Défis</a></li><li><a href="beats.html">Beats</a></li></ul></div>
+  <div><h3>Participer</h3><ul><li><a href="inscription.html">Créer ma page</a></li><li><a href="index.html#vendre">Vendre mes beats</a></li><li><a href="index.html#studio">Studio en ligne</a></li><li><a href="index.html#questions">Questions</a></li></ul></div>
+  <p class="mentions">Maquette : les artistes et les morceaux sont des exemples. Photos : Pexels.</p>
+</footer>
+
+<aside class="lecteur verre" aria-label="Lecteur">
+  <input class="cache" type="radio" name="beat" id="b0" checked aria-label="Fermer le lecteur">
+  <div class="piste p1">
+    <img src="images/talent-dex.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Passage</b><span>Dex Akwa</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">Suivre</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p2">
+    <img src="images/talent-lyna.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Terminus</b><span>Lyna Blu</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">Suivre</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p3">
+    <img src="images/talent-zang.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Fumée</b><span>Zang Beats</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">Suivre</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p4">
+    <img src="images/talent-oumi.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Bleu électrique</b><span>Oumi K</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">Suivre</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p5">
+    <img src="images/talent-ryko.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Pleine vitesse</b><span>Ryko 237</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">Suivre</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p6">
+    <img src="images/talent-mira.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Dis-le</b><span>Mira Sol</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">Suivre</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p7">
+    <img src="images/talent-kolo.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Néon</b><span>Kolo Prod</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">Suivre</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p8">
+    <img src="images/talent-ezra.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Après minuit</b><span>Ezra Nuit</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">Suivre</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p9">
+    <img src="images/talent-sango.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Set de nuit</b><span>Sango D</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">Suivre</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p10">
+    <img src="images/talent-kairo.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Trottoir</b><span>Kaïro</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">Suivre</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p11">
+    <img src="images/talent-nord.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Bloc 9</b><span>Nord Makers</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">Suivre</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+  <div class="piste p12">
+    <img src="images/talent-awa.webp" width="56" height="56" loading="lazy" alt="">
+    <div><b>Corde raide</b><span>Awa Grave</span></div>
+    <div class="onde" aria-hidden="true"></div>
+    <a class="btn btn-plein btn-petit nb" href="inscription.html">Suivre</a>
+    <label class="fermer" for="b0" title="Fermer le lecteur"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+</aside>
+</body>
+</html>
