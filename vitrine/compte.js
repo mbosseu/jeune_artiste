@@ -36,18 +36,20 @@ const SLUG = /^[a-z0-9-]{1,80}$/;
 const recu = new URLSearchParams(location.search);
 if (SLUG.test(recu.get("beat") || "") && LICENCES[recu.get("licence")]) {
   const avant = memoire.lire("achat");
-  memoire.ecrire("achat", {
-    beat: recu.get("beat"),
-    titre: avant?.beat === recu.get("beat") ? avant.titre : "",
-    licence: recu.get("licence"),
-    moyen: MOYENS[recu.get("moyen")] ? recu.get("moyen") : "mobile",
-  });
+  try { /* un onglet sans stockage ne doit jamais empêcher la connexion Google, plus bas */
+    memoire.ecrire("achat", {
+      beat: recu.get("beat"),
+      titre: avant?.beat === recu.get("beat") ? avant.titre : "",
+      licence: recu.get("licence"),
+      moyen: MOYENS[recu.get("moyen")] ? recu.get("moyen") : "mobile",
+    });
+  } catch { /* l'achat ne sera pas rappelé, la connexion reste possible */ }
 }
 const achat = memoire.lire("achat");
 const achatValide = Boolean(achat && SLUG.test(achat.beat) && LICENCES[achat.licence] && MOYENS[achat.moyen]);
 const lienAchat = achatValide ? `${achat.beat}.html?licence=${achat.licence}&moyen=${achat.moyen}#acheter` : null;
 const resumeAchat = achatValide
-  ? [achat.titre || achat.beat.replace(/-/g, " "), "licence " + LICENCES[achat.licence], MOYENS[achat.moyen]].join(" · ")
+  ? [achat.titre || achat.beat.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase()), "licence " + LICENCES[achat.licence], MOYENS[achat.moyen]].join(" · ")
   : "";
 
 if (form) {
