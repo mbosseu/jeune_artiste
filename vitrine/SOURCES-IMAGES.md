@@ -9,14 +9,16 @@ Usage gratuit, modification autorisée, crédit facultatif. Interdit : laisser c
 | beatmaker-900 | Pour qui | @anthonyshkraba-production | https://www.pexels.com/photo/8412347/ |
 | artiste-900 | Pour qui | @anthonyshkraba-production | https://www.pexels.com/photo/8043893/ |
 | public-900 | Pour qui | @nolandlive | https://www.pexels.com/photo/23964432/ |
-| ville-1400 (Kano, Nigeria) | Appel à beat | @alameenng | https://www.pexels.com/photo/39659818/ |
 | scene-1600 | Final | @athul-r-s-2150184035 | https://www.pexels.com/photo/37166326/ |
 | beat-dernier-taxi (Lagos) | Pochette | @david-iloba-28486424 | https://www.pexels.com/photo/16114743/ |
 | beat-bloc-9 | Pochette | @riccardo-vespa-594469796 | https://www.pexels.com/photo/17413080/ |
-| beat-terminus | Pochette | @zeynep-sude-emek-193601188 | https://www.pexels.com/photo/20267265/ |
-| beat-pleine-vitesse | Pochette | @toniimal | https://www.pexels.com/photo/30180703/ |
-| beat-neon | Pochette | @jaygraphics76 | https://www.pexels.com/photo/27092707/ |
-| beat-apres-minuit | Pochette | @wolrider | https://www.pexels.com/photo/27658403/ |
+| talent-lyna | Talent | @zeynep-sude-emek-193601188 | https://www.pexels.com/photo/20267265/ |
+| talent-ryko | Talent | @toniimal | https://www.pexels.com/photo/30180703/ |
+| talent-kolo | Talent | @jaygraphics76 | https://www.pexels.com/photo/27092707/ |
+| talent-ezra | Talent | @wolrider | https://www.pexels.com/photo/27658403/ |
+| talent-sango | Talent | @wolrider | https://www.pexels.com/photo/18393486/ |
+| talent-kairo | Talent | @pnw-prod | https://www.pexels.com/photo/7061988/ |
+| beat-fumee | Pochette | @trksami | https://www.pexels.com/photo/20532121/ |
 
-Les pochettes sont des exemples : elles seront remplacées par celles des beatmakers.
+Les pochettes sont des exemples : elles seront remplacées par celles des beatmakers. Les talents aussi : il faudra de vrais artistes, avec leur accord, avant la mise en ligne.
 Police : Archivo (Google Fonts, licence OFL).
