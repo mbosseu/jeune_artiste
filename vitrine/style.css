@@ -402,6 +402,7 @@ body:has(#b10:checked) .p10, body:has(#b11:checked) .p11, body:has(#b12:checked)
 .paiements label:hover { border-color: var(--blanc); }
 .paiements label:has(:checked) { background: var(--blanc); color: var(--noir); border-color: var(--blanc); }
 .btn-payer { gap: .35em; min-height: 60px; font-size: 1.15rem; }
+button.btn-payer { border: 0; font-family: inherit; font-weight: 700; cursor: pointer; } /* le bouton envoie le formulaire d'achat */
 .achat-note { color: var(--gris); font-size: .95rem; }
 .paiements small { display: block; font-weight: 400; font-size: .85rem; }
 /* La carte paie en euros, le Mobile Money en FCFA */

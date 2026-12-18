@@ -27,6 +27,29 @@ const MESSAGES = {
 const form = document.querySelector("[data-google]");
 const personne = memoire.lire("personne");
 
+/* L'achat commencé sur une page beat (achat.js) arrive dans l'adresse : beat, licence, moyen.
+   On le garde dans l'onglet pour le reprendre après Google, et on le dit à la personne.
+   Le prix n'est jamais lu ici : côté serveur, il viendra de la base. */
+const LICENCES = { basique: "Basique", premium: "Premium", exclusive: "Exclusive" };
+const MOYENS = { mobile: "Mobile Money", carte: "Carte" };
+const SLUG = /^[a-z0-9-]{1,80}$/;
+const recu = new URLSearchParams(location.search);
+if (SLUG.test(recu.get("beat") || "") && LICENCES[recu.get("licence")]) {
+  const avant = memoire.lire("achat");
+  memoire.ecrire("achat", {
+    beat: recu.get("beat"),
+    titre: avant?.beat === recu.get("beat") ? avant.titre : "",
+    licence: recu.get("licence"),
+    moyen: MOYENS[recu.get("moyen")] ? recu.get("moyen") : "mobile",
+  });
+}
+const achat = memoire.lire("achat");
+const achatValide = Boolean(achat && SLUG.test(achat.beat) && LICENCES[achat.licence] && MOYENS[achat.moyen]);
+const lienAchat = achatValide ? `${achat.beat}.html?licence=${achat.licence}&moyen=${achat.moyen}#acheter` : null;
+const resumeAchat = achatValide
+  ? [achat.titre || achat.beat.replace(/-/g, " "), "licence " + LICENCES[achat.licence], MOYENS[achat.moyen]].join(" · ")
+  : "";
+
 if (form) {
   const bouton = form.querySelector(".btn-google");
   const texte = bouton.querySelector("span");
@@ -64,7 +87,8 @@ if (form) {
       memoire.vider();
       memoire.ecrire("personne", { nom: name || given_name || "", email, photo: picture });
       memoire.ecrire("roles", new FormData(form).getAll("role"));
-      location.href = form.dataset.google;
+      /* À la connexion, un achat en cours passe avant tout le reste */
+      location.href = (form.hasAttribute("data-reprendre-achat") && lienAchat) || form.dataset.google;
     } catch {
       echouer("chargement");
     }
@@ -113,4 +137,19 @@ const accueil = document.querySelector("[data-accueil]");
 const nomScene = memoire.lire("nomScene");
 if (accueil && (nomScene || personne)) {
   accueil.textContent = `Bienvenue, ${nomScene || personne.nom}. Par quoi tu commences\u00a0?`;
+}
+
+/* L'achat en attente : rappelé sur l'inscription et la connexion, puis proposé en premier
+   à la fin de l'inscription */
+const rappelAchat = document.getElementById("achat");
+if (rappelAchat && achatValide) {
+  rappelAchat.querySelector("span").textContent = resumeAchat;
+  rappelAchat.hidden = false;
+}
+const reprendre = document.getElementById("reprendre");
+if (reprendre && achatValide) {
+  reprendre.querySelector("a").href = lienAchat;
+  reprendre.querySelector("small").textContent = resumeAchat;
+  reprendre.hidden = false;
+  if (accueil) accueil.textContent = accueil.textContent.replace(/Par quoi tu commences\s*\?$/, "Ton achat t'attend.");
 }

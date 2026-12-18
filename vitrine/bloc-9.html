@@ -12,6 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff6a2b'%3E%3Cpath d='M2 9h4v6H2zM8 3h4v18H8zM14 7h4v10h-4zM20 10h3v4h-3z'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="achat.js" defer></script>
 </head>
 <body>
 <!-- Modèle de page beat : chaque beat garde cette structure, seuls la pochette, les textes et les prix changent. -->
@@ -31,25 +32,30 @@
       <h1>Bloc 9</h1>
       <p><a class="lien" href="nord-makers.html">Nord Makers</a> <span class="nb">142 BPM · fa mineur · 2:44</span></p>
     </div>
-    <div class="achat-choix" id="acheter">
+    <!-- Le bouton Payer envoie le choix dans l'adresse, au format prévu pour le panier :
+         ?beat=bloc-9&licence=premium&moyen=mobile. Tant que le panier (partie B) n'existe pas,
+         il mène à l'inscription, qui garde le choix (achat.js, compte.js). Le prix n'est jamais
+         envoyé : côté serveur, il sera relu dans la base. -->
+    <form class="achat-choix" id="acheter" action="inscription.html" method="get">
+      <input type="hidden" name="beat" value="bloc-9">
       <fieldset>
         <legend>Choisis ta licence</legend>
         <div class="licences">
-          <label><input type="radio" name="licence" id="l1" checked><span><b>Basique</b><small>MP3</small></span><span class="prix-licence nb"><b class="fcfa">7 000 FCFA</b><b class="euro">15 €</b></span></label>
-          <label><input type="radio" name="licence" id="l2"><span><b>Premium</b><small>WAV et pistes séparées</small></span><span class="prix-licence nb"><b class="fcfa">18 000 FCFA</b><b class="euro">35 €</b></span></label>
-          <label><input type="radio" name="licence" id="l3"><span><b>Exclusive</b><small>Le beat n'est plus vendu à personne</small></span><span class="prix-licence nb"><b class="fcfa">90 000 FCFA</b><b class="euro">180 €</b></span></label>
+          <label><input type="radio" name="licence" value="basique" id="l1" checked><span><b>Basique</b><small>MP3</small></span><span class="prix-licence nb"><b class="fcfa">7 000 FCFA</b><b class="euro">15 €</b></span></label>
+          <label><input type="radio" name="licence" value="premium" id="l2"><span><b>Premium</b><small>WAV et pistes séparées</small></span><span class="prix-licence nb"><b class="fcfa">18 000 FCFA</b><b class="euro">35 €</b></span></label>
+          <label><input type="radio" name="licence" value="exclusive" id="l3"><span><b>Exclusive</b><small>Le beat n'est plus vendu à personne</small></span><span class="prix-licence nb"><b class="fcfa">90 000 FCFA</b><b class="euro">180 €</b></span></label>
         </div>
       </fieldset>
       <fieldset>
         <legend>Paie comme tu veux</legend>
         <div class="paiements">
-          <label><input class="cache" type="radio" name="paiement" id="p-mobile" checked><span>Mobile Money<small>Wave, Orange, MTN, M-Pesa, Airtel</small></span></label>
-          <label><input class="cache" type="radio" name="paiement" id="p-carte"><span>Carte<small>Visa, Mastercard</small></span></label>
+          <label><input class="cache" type="radio" name="moyen" value="mobile" id="p-mobile" checked><span>Mobile Money<small>Wave, Orange, MTN, M-Pesa, Airtel</small></span></label>
+          <label><input class="cache" type="radio" name="moyen" value="carte" id="p-carte"><span>Carte<small>Visa, Mastercard</small></span></label>
         </div>
       </fieldset>
-      <a class="btn btn-plein btn-payer nb" href="inscription.html">Payer <span class="t1 fcfa">7 000 FCFA</span><span class="t1 euro">15 €</span><span class="t2 fcfa">18 000 FCFA</span><span class="t2 euro">35 €</span><span class="t3 fcfa">90 000 FCFA</span><span class="t3 euro">180 €</span></a>
+      <button class="btn btn-plein btn-payer nb" type="submit">Payer <span class="t1 fcfa">7 000 FCFA</span><span class="t1 euro">15 €</span><span class="t2 fcfa">18 000 FCFA</span><span class="t2 euro">35 €</span><span class="t3 fcfa">90 000 FCFA</span><span class="t3 euro">180 €</span></button>
       <p class="achat-note">Converti dans ta monnaie. Fichiers et contrat envoyés après paiement.</p>
-    </div>
+    </form>
   </section>
 
   <section class="aplat clair" id="droits" aria-labelledby="t-droits">
