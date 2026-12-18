@@ -140,7 +140,7 @@ body:has(#b7:checked) .p7, body:has(#b8:checked) .p8, body:has(#b9:checked) .p9 
 .fermer:hover { background: rgb(255 255 255 / .12); }
 
 /* ---------- Parcours ---------- */
-#parcours h2, #questions h2, #reserver h2 { line-height: 1.06; } /* place pour les accents : « À la scène », « Répond » */
+#parcours h2, #questions h2, #reserver h2, #droits h2, #t-defi { line-height: 1.06; } /* place pour les accents : « À la scène », « Répond » */
 .etapes { margin-top: clamp(32px, 5vw, 72px); }
 .etape { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(320px, 1fr); gap: 24px 48px; align-items: center; padding: clamp(28px, 3.5vw, 52px) 0; border-top: 1px solid var(--ligne); }
 .etape > .affiche { font-size: clamp(4.5rem, 11vw, 10.5rem); }
@@ -247,6 +247,54 @@ body:has(#b7:checked) .p7, body:has(#b8:checked) .p8, body:has(#b9:checked) .p9 
 .voisins .beat-infos b { display: block; font-size: 1.25rem; }
 .voisins .beat-infos small { color: var(--gris); font-size: .95rem; }
 
+/* ---------- Page beat ---------- */
+.achat { display: grid; grid-template: 1fr auto / minmax(0, 1.2fr) minmax(400px, 1fr); min-height: min(calc(100svh - 65px), 1000px); }
+.achat-photo { position: relative; grid-area: 1 / 1 / 3 / 2; overflow: hidden; background: #3a0406; cursor: pointer; }
+.achat-photo img { position: absolute; inset: 0; object-position: 60% 40%; }
+.achat-photo::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(13 11 10 / .85)); }
+.achat-photo .jouer { z-index: 1; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px); width: 76px; height: 76px; }
+.achat-photo:hover .jouer { transform: scale(1.08); }
+.achat-photo:has(:checked) .lecture { display: none; }
+.achat-photo:has(:checked) .pause { display: block; }
+.achat-photo:has(:focus-visible) { outline-offset: -6px; }
+.achat-nom { grid-area: 2 / 1; z-index: 1; padding: 0 130px clamp(16px, 2.6vw, 36px) var(--marge); pointer-events: none; }
+.achat-nom a { pointer-events: auto; margin-right: 14px; }
+.achat .sticker { position: static; width: fit-content; font-size: 1.3rem; }
+.achat h1 { margin: 14px 0 8px; font-size: min(13vw, 34svh, 14rem); line-height: .82; white-space: nowrap; width: fit-content; transform-origin: 0 100%; }
+.achat-choix { grid-area: 1 / 2 / 3 / 3; align-self: center; display: grid; gap: 20px; padding: 24px var(--marge) 24px clamp(24px, 3vw, 48px); scroll-margin-top: 80px; }
+.achat legend { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; padding: 0; }
+.licences { display: grid; gap: 8px; }
+.licences label { display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 8px 16px; border: 1px solid var(--ligne); border-radius: 4px; cursor: pointer; transition: border-color .15s, background .15s; }
+.licences label:hover { border-color: var(--blanc); }
+.licences label:has(:checked) { border-color: var(--orange); background: rgb(255 106 43 / .12); }
+.licences input { accent-color: var(--orange); width: 18px; height: 18px; flex: none; margin: 0; }
+.licences label > span:nth-child(2) { flex: 1; line-height: 1.3; }
+.licences small { display: block; color: var(--gris); font-size: .9rem; }
+.prix-licence { white-space: nowrap; }
+.paiements { display: grid; grid-template-columns: 1.2fr 1.1fr .8fr; gap: 8px; }
+.paiements label { position: relative; display: grid; place-items: center; min-height: 48px; padding: 4px 8px; border: 1px solid var(--ligne); border-radius: 4px; font-weight: 600; text-align: center; line-height: 1.15; cursor: pointer; transition: background .15s, color .15s; }
+.paiements label:hover { border-color: var(--blanc); }
+.paiements label:has(:checked) { background: var(--blanc); color: var(--noir); border-color: var(--blanc); }
+.btn-payer { gap: .35em; min-height: 60px; font-size: 1.15rem; }
+.achat-note { color: var(--gris); font-size: .95rem; }
+/* La carte paie en euros, le Mobile Money en FCFA */
+.achat .euro, .achat:has(#p-carte:checked) .fcfa, .btn-payer span { display: none; }
+.achat:has(#p-carte:checked) .prix-licence .euro { display: inline; }
+.achat:has(#l1:checked):not(:has(#p-carte:checked)) .t1.fcfa, .achat:has(#l2:checked):not(:has(#p-carte:checked)) .t2.fcfa, .achat:has(#l3:checked):not(:has(#p-carte:checked)) .t3.fcfa,
+.achat:has(#l1:checked):has(#p-carte:checked) .t1.euro, .achat:has(#l2:checked):has(#p-carte:checked) .t2.euro, .achat:has(#l3:checked):has(#p-carte:checked) .t3.euro { display: inline; }
+
+.une-colonne { grid-template-columns: minmax(0, 1fr); }
+.droits { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.droits th, .droits td { padding: 16px; text-align: left; border-top: 1px solid rgb(23 10 3 / .2); }
+.droits thead th { border: 0; font-size: 1.15rem; }
+.droits thead td { border: 0; }
+.droits tbody th { padding-left: 0; font-weight: 600; width: 34%; }
+.droits :is(th, td) { transition: background .2s, color .2s; }
+/* La licence choisie en haut ressort dans le tableau */
+main:has(#l1:checked) .droits :is(th, td):nth-child(2), main:has(#l2:checked) .droits :is(th, td):nth-child(3), main:has(#l3:checked) .droits :is(th, td):nth-child(4) { background: var(--noir); color: var(--blanc); font-weight: 700; }
+#beatmaker .pochette { cursor: default; }
+#beatmaker .pochette img { object-position: 50% 20%; }
+
 /* ---------- Questions ---------- */
 .questions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 32px 72px; }
 details { border-top: 1px solid var(--ligne); }
@@ -300,6 +348,15 @@ details p { color: var(--gris); max-width: 62ch; padding-bottom: 24px; }
 }
 
 @media (max-width: 1020px) {
+  /* Page beat : pochette, nom, puis achat */
+  .achat { display: block; min-height: 0; position: relative; }
+  .achat-photo { display: block; height: min(100vw, 46svh); }
+  .achat-photo::after { background: linear-gradient(transparent, var(--noir)); }
+  .achat-photo .jouer { bottom: 72px; }
+  .achat-nom { position: relative; margin-top: -84px; padding: 0 var(--marge) 8px; }
+  .achat h1 { font-size: min(27vw, 12rem); }
+  .achat-choix { padding: 16px var(--marge) 0; }
+
   /* Page artiste : photo en haut, nom posé dessus */
   .profil { display: block; position: relative; isolation: isolate; min-height: 0; padding-bottom: 8px; }
   .profil-photo { height: min(112vw, 47svh); }
@@ -346,6 +403,13 @@ details p { color: var(--gris); max-width: 62ch; padding-bottom: 24px; }
   .etape { grid-template-columns: minmax(0, 1fr); }
   .etape > .affiche { font-size: 27vw; }
   .mini { padding: 16px; }
+  .droits tr { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .droits thead td { display: none; }
+  .droits tbody th { grid-column: 1 / -1; width: auto; padding: 18px 0 8px; background: none !important; color: var(--encre) !important; }
+  .droits td, .droits thead th { border: 0; padding: 10px 8px; line-height: 1.25; }
+  .droits thead th { font-size: 1rem; }
+  .titre .titre-prix { display: block; }
+  .titre:has(.titre-prix) .titre-duree { display: none; }
   .sortie-son { grid-template-columns: minmax(0, 1fr); }
   .chiffres { width: 100%; justify-content: space-between; gap: 12px; }
   .titre { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 14px; min-height: 76px; }
@@ -380,6 +444,15 @@ main { overflow-x: clip; } /* le zoom des titres ne doit pas élargir la page */
   .heros-bas .intro { animation: monte .4s var(--sortie) calc(var(--temps) * 2.5) backwards; }
   .heros-bas .actions { animation: monte .4s var(--sortie) calc(var(--temps) * 3) backwards; }
 
+  /* Page beat : la pochette s'allume en rouge, le titre claque, l'achat suit */
+  .achat-photo img { animation: rouge .8s linear backwards; }
+  .achat .sticker { animation: colle-direct .35s var(--sortie) calc(var(--temps) * 1.5) backwards; }
+  .achat h1 { animation: claque .35s var(--sortie) calc(var(--temps) * 1) backwards; }
+  .achat-choix > * { animation: monte .4s var(--sortie) calc(var(--temps) * 1.5) backwards; }
+  .achat-choix > :nth-child(2) { animation-delay: calc(var(--temps) * 1.75); }
+  .achat-choix > :nth-child(n + 3) { animation-delay: calc(var(--temps) * 2); }
+  .achat-photo:has(:checked) .jouer { animation: bat var(--temps) ease-in-out infinite alternate; }
+
   /* Page artiste : la photo se dévoile, le prénom claque, le nom se peint */
   .profil-photo { animation: leve .7s var(--sortie) backwards; }
   .profil-photo img { animation: avance-photo 5s var(--sortie) backwards; }
@@ -398,7 +471,7 @@ main { overflow-x: clip; } /* le zoom des titres ne doit pas élargir la page */
     .final .ligne-titre { transform-origin: 50% 100%; }
 
     /* Entrées simples. --d retarde les voisins d'une même rangée. */
-    .beat, .role, .etape > div, .etape > .mini, .equipe li, .titres li, .final p, .final .actions { animation: arrive linear both; animation-timeline: view(); animation-range: entry var(--d, 0%) cover calc(15% + var(--d, 0%)); }
+    .beat, .role, .etape > div, .etape > .mini, .equipe li, .titres li, .droits tbody tr, .final p, .final .actions { animation: arrive linear both; animation-timeline: view(); animation-range: entry var(--d, 0%) cover calc(15% + var(--d, 0%)); }
     .role { animation-name: leve; }
     .top li { animation-name: grimpe; }
 
@@ -445,6 +518,7 @@ main { overflow-x: clip; } /* le zoom des titres ne doit pas élargir la page */
 @keyframes grimpe { from { opacity: 0; transform: translateY(120%); } }
 @keyframes leve { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes colle { from { opacity: 0; transform: scale(2.2) rotate(-14deg); } 50% { opacity: 1; } 75% { transform: scale(.92); } to { transform: none; } }
+@keyframes rouge { from { filter: brightness(0); transform: scale(1.15); } 35% { filter: brightness(1.5); } to { filter: none; transform: none; } }
 @keyframes colle-direct { from { opacity: 0; transform: scale(1.8) rotate(-12deg); } }
 @keyframes balaie { from { clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); } to { clip-path: polygon(0 0, 120% 0, 100% 100%, -20% 100%); } }
 @keyframes imprime { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
