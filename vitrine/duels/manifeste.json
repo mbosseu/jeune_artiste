@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "ouverture": "2027-01-12",
+  "format": "Un extrait par artiste : 15 à 30 secondes, le passage le plus fort, en AAC ou Opus autour de 48 kbit/s (environ 90 Ko). Accord écrit de l'artiste obligatoire avant d'ajouter une ligne.",
+  "exemple": {
+    "slug": "nom-de-scene",
+    "artiste": "Nom de scène",
+    "ville": "Douala",
+    "scene": "cameroun",
+    "genre": "Rap",
+    "titre": "Titre du morceau",
+    "extrait": "duels/extraits/nom-de-scene.m4a",
+    "photo": "duels/photos/nom-de-scene.webp",
+    "liens": {
+      "spotify": "https://open.spotify.com/...",
+      "audiomack": "https://audiomack.com/...",
+      "boomplay": "https://www.boomplay.com/...",
+      "youtube": "https://www.youtube.com/..."
+    },
+    "accord": "date de l'accord écrit de l'artiste"
+  },
+  "extraits": []
+}

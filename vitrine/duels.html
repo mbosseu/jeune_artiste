@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b0a">
+<title>Les duels à l'aveugle | Jeune Artiste</title>
+<meta name="description" content="Deux sons sans nom : tu choisis, puis tu découvres qui chante. Pour voter pour ton artiste, juge d'abord des inconnus. Une minute, presque pas de données.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Les duels à l'aveugle">
+<meta property="og:description" content="Deux sons, pas de nom. Ton oreille décide, puis on dévoile qui chante.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff6a2b'%3E%3Crect x='2' y='4' width='8' height='16' rx='2'/%3E%3Crect x='14' y='4' width='8' height='16' rx='2' fill-opacity='.45'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="duels.css">
+<script src="duels.js" defer></script>
+</head>
+<body class="page-duels">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<script src="navbar.js"></script>
+
+<main id="contenu" class="duels" data-etat="chargement">
+
+  <section class="ecran ecran-centre" data-ecran="chargement" aria-labelledby="t-chargement">
+    <p class="surtitre">Les duels à l'aveugle</p>
+    <h1 id="t-chargement" data-titre>On prépare les sons.</h1>
+    <noscript><p class="intro">Les duels ont besoin de JavaScript pour jouer les sons. En attendant, <a class="lien" href="talents.html">écoute les talents</a>.</p></noscript>
+  </section>
+
+  <section class="ecran ecran-centre" data-ecran="vide" hidden aria-labelledby="t-vide">
+    <p class="surtitre">Les duels à l'aveugle</p>
+    <h1 id="t-vide" data-titre>Les duels arrivent.</h1>
+    <p class="intro" data-vide-texte></p>
+    <div class="actions">
+      <a class="btn btn-plein" href="talents.html">Découvrir les talents</a>
+      <a class="btn btn-ligne" href="inscription.html">Être prévenu</a>
+    </div>
+  </section>
+
+  <section class="ecran ecran-accueil" data-ecran="accueil" hidden aria-labelledby="t-accueil">
+    <p class="surtitre">Les duels à l'aveugle</p>
+    <h1 id="t-accueil" data-titre data-accueil-titre></h1>
+    <p class="intro" data-accueil-texte></p>
+    <button class="btn btn-plein btn-grand" type="button" data-commencer>Commencer</button>
+    <ul class="regles">
+      <li data-regle-peage></li>
+      <li>Personne n'achète sa place dans le classement à l'aveugle.</li>
+      <li>Une partie complète pèse environ 0,5&nbsp;Mo.</li>
+    </ul>
+  </section>
+
+  <section class="ecran ecran-duel" data-ecran="duel" hidden aria-labelledby="t-duel">
+    <header class="duel-tete">
+      <h1 id="t-duel" class="duel-compteur" data-titre></h1>
+      <div class="duel-points" aria-hidden="true"></div>
+    </header>
+    <p class="consigne" data-consigne aria-live="polite"></p>
+
+    <div class="sons">
+      <article class="son" data-cote="a" aria-label="Son 1">
+        <button class="son-ecoute" type="button" aria-pressed="false" aria-label="Écouter le son 1">
+          <span class="son-numero affiche" aria-hidden="true">1</span>
+          <span class="son-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="lecture" d="M8 5v14l11-7z"/><path class="pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></span>
+          <span class="son-temps nb" aria-hidden="true">0:00</span>
+        </button>
+        <div class="son-barre" aria-hidden="true"><span></span></div>
+        <div class="son-identite" hidden>
+          <img alt="" width="96" height="96">
+          <div class="son-qui"><b class="son-nom"></b><span class="son-lieu"></span></div>
+          <nav class="son-liens" aria-label="Écouter cet artiste ailleurs"></nav>
+        </div>
+        <button class="btn btn-plein son-choix" type="button" disabled>Je choisis le 1</button>
+      </article>
+
+      <p class="contre affiche" aria-hidden="true">ou</p>
+
+      <article class="son" data-cote="b" aria-label="Son 2">
+        <button class="son-ecoute" type="button" aria-pressed="false" aria-label="Écouter le son 2">
+          <span class="son-numero affiche" aria-hidden="true">2</span>
+          <span class="son-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="lecture" d="M8 5v14l11-7z"/><path class="pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></span>
+          <span class="son-temps nb" aria-hidden="true">0:00</span>
+        </button>
+        <div class="son-barre" aria-hidden="true"><span></span></div>
+        <div class="son-identite" hidden>
+          <img alt="" width="96" height="96">
+          <div class="son-qui"><b class="son-nom"></b><span class="son-lieu"></span></div>
+          <nav class="son-liens" aria-label="Écouter cet artiste ailleurs"></nav>
+        </div>
+        <button class="btn btn-plein son-choix" type="button" disabled>Je choisis le 2</button>
+      </article>
+    </div>
+
+    <div class="foule" hidden>
+      <p><span class="foule-part affiche nb"></span> <span class="foule-texte"></span></p>
+      <div class="foule-jauge" aria-hidden="true"><span></span></div>
+    </div>
+    <button class="btn btn-plein btn-grand" type="button" data-suite hidden>Duel suivant</button>
+  </section>
+
+  <section class="ecran ecran-vote" data-ecran="vote" hidden aria-labelledby="t-vote">
+    <img class="vote-photo" data-vote-photo alt="" width="320" height="400">
+    <p class="surtitre">Ta voix est débloquée</p>
+    <h1 id="t-vote" data-titre data-vote-nom></h1>
+    <button class="btn btn-plein btn-grand" type="button" data-voter>Voter</button>
+    <p class="note" data-vote-note></p>
+  </section>
+
+  <section class="ecran ecran-fin" data-ecran="fin" hidden aria-labelledby="t-fin">
+    <h1 id="t-fin" data-titre data-fin-titre></h1>
+    <p class="intro" data-fin-texte></p>
+    <p class="ligne nb" data-ligne></p>
+    <div class="actions">
+      <button class="btn btn-plein" type="button" data-partager>Partager</button>
+      <a class="btn btn-ligne" data-whatsapp href="https://wa.me/" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+      <button class="btn btn-noir" type="button" data-rejouer>Encore un duel</button>
+    </div>
+  </section>
+
+  <section class="classements" hidden aria-labelledby="t-classements">
+    <h2 id="t-classements">La semaine</h2>
+    <p class="note" data-classements-vide hidden>Les classements s'affichent dès l'ouverture des duels.</p>
+    <div class="tableaux">
+      <div class="tableau">
+        <h3>À l'aveugle</h3>
+        <p class="note">Les victoires en duel, sans nom ni visage. Personne ne peut l'acheter.</p>
+        <ol data-classement="aveugle"></ol>
+      </div>
+      <div class="tableau">
+        <h3>Le soutien</h3>
+        <p class="note">Les voix des fans, une par jour. Compté à part.</p>
+        <ol data-classement="soutien"></ol>
+      </div>
+    </div>
+  </section>
+
+  <p class="badge-demo" aria-hidden="true">Démo</p>
+  <p id="annonce" class="cache" aria-live="polite"></p>
+</main>
+</body>
+</html>
