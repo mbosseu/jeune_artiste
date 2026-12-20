@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "ouverture": "2027-01-12",
+  "format": "Un extrait par artiste : 15 secondes exactement, le passage le plus fort, en .m4a AAC HE à 32 kbit/s (environ 60 Ko). Photo en .webp 320 × 400 (environ 12 Ko). Noms de fichiers opaques (une suite de lettres et de chiffres sans rapport avec l'artiste) : un nom de fichier lisible révélerait qui chante avant le choix. Fichiers servis depuis un autre domaine : en-têtes CORS obligatoires, sinon la lumière ne suit pas le son. Accord écrit de l'artiste obligatoire avant d'ajouter une ligne.",
+  "exemple": {
+    "slug": "nom-de-scene",
+    "artiste": "Nom de scène",
+    "ville": "Douala",
+    "scene": "cameroun",
+    "genre": "Rap",
+    "titre": "Titre du morceau",
+    "extrait": "duels/extraits/k7q2m9xa.m4a",
+    "photo": "duels/photos/p4w8t1zc.webp",
+    "liens": {
+      "spotify": "https://open.spotify.com/...",
+      "audiomack": "https://audiomack.com/...",
+      "boomplay": "https://www.boomplay.com/...",
+      "youtube": "https://www.youtube.com/..."
+    },
+    "accord": "date de l'accord écrit de l'artiste"
+  },
+  "extraits": []
+}
