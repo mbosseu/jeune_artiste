@@ -1,90 +1,163 @@
 /* Jeune Artiste : les duels à l'aveugle.
-   Même charte que la vitrine (style.css) : bitume, orange, affiche de concert.
-   Le duel parle la langue de la scène : deux sons face à face, les projecteurs au dévoilement. */
+   La charte de la vitrine (style.css), mise en scène : une rampe, deux faisceaux, un ruban adhésif
+   au sol pour chaque son, un crossfader entre les deux. La lumière bat avec le vrai son ; au choix,
+   elle s'allume sur qui chante, puis la foule reprend le crossfader. */
 
 .page-duels { min-height: 100svh; }
-/* Un élément caché reste caché, quel que soit son display : sans cette règle, un nom dévoilé au duel
-   précédent resterait visible au suivant et le duel ne serait plus à l'aveugle. */
+/* Un élément caché reste caché, quel que soit son display : sans cette règle, un nom dévoilé au
+   duel précédent resterait visible au suivant et le duel ne serait plus à l'aveugle. */
 .duels [hidden] { display: none !important; }
-.duels { position: relative; max-width: 1180px; margin-inline: auto; padding: clamp(24px, 5vw, 64px) var(--marge) 120px; }
-.ecran { display: grid; gap: 22px; animation: arrive .45s var(--sortie) both; }
-.ecran[hidden] { display: none; }
-.ecran-centre, .ecran-accueil, .ecran-vote, .ecran-fin { justify-items: start; max-width: 760px; }
-.ecran h1 { font-size: clamp(3rem, 9vw, 6.6rem); }
-.surtitre { color: var(--orange); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; }
+.duels { position: relative; isolation: isolate; max-width: 1120px; margin-inline: auto; padding: clamp(14px, 3vw, 40px) var(--marge) clamp(48px, 7vw, 96px); }
+.ecran { display: grid; gap: 20px; animation: arrive .45s var(--sortie) both; }
+.ecran h1 { font-size: clamp(2.8rem, 9vw, 6.4rem); }
+/* Le titre reçoit le focus à chaque écran, pour les lecteurs d'écran : ce n'est pas un contrôle, pas d'anneau. */
+.duels [data-titre]:focus { outline: none; }
+.surtitre { color: var(--orange); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .82rem; }
 .note { color: var(--gris); font-size: .95rem; max-width: 52ch; }
-.btn-grand { min-height: 60px; padding: 0 32px; font-size: 1.1rem; }
-.btn:disabled { opacity: .38; cursor: not-allowed; transform: none; }
+.btn-grand { min-height: 60px; padding: 0 30px; font-size: 1.08rem; }
+.btn:disabled { cursor: not-allowed; transform: none; }
+.badge-demo { justify-self: start; width: fit-content; margin-bottom: 12px; padding: 6px 10px 5px; background: var(--blanc); color: var(--noir); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: .72rem; rotate: -1.5deg; }
+
+/* Pendant le duel et le vote, le dock du téléphone s'efface : le pouce n'a plus que la scène. */
+.page-duels:has(.duels:is([data-etat="duel"], [data-etat="vote"])) .dock { display: none; }
+
+/* ---------- Les lumières de veille, derrière l'accueil et les écrans de texte ---------- */
+.lumieres { position: absolute; z-index: -1; inset: 0 0 auto; height: min(86svh, 800px); overflow: hidden; pointer-events: none; }
+.lumieres span { position: absolute; top: 0; width: 46%; height: 100%; clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgb(255 238 224 / .17), rgb(255 106 43 / .05) 55%, transparent 92%); animation: respire 8s ease-in-out infinite alternate; }
+.lumieres span:first-child { left: 2%; }
+.lumieres span:last-child { right: 2%; animation-delay: -4s; }
+.duels:is([data-etat="duel"], [data-etat="vote"], [data-etat="fin"]) .lumieres { display: none; }
+.duels:is([data-etat="vide"], [data-etat="chargement"]) .lumieres span { opacity: .4; animation: none; }
+@keyframes respire { from { opacity: .5; } to { opacity: 1; } }
 
 /* ---------- Accueil ---------- */
-.regles { display: grid; gap: 10px; margin-top: 8px; padding-top: 22px; border-top: 1px solid var(--ligne); color: var(--gris); }
+.ecran-texte, .ecran-accueil { justify-items: start; max-width: 760px; padding-top: clamp(20px, 7vw, 88px); }
+.parcours { display: flex; flex-wrap: wrap; gap: 12px 22px; counter-reset: etape; }
+.parcours li { display: flex; align-items: center; gap: 10px; }
+.parcours li::before { counter-increment: etape; content: counter(etape); flex: none; display: grid; place-items: center; width: 32px; height: 28px; background: var(--orange); color: var(--encre); font-weight: 900; font-stretch: 62%; font-size: 1.2rem; rotate: -3deg; clip-path: polygon(4% 0, 100% 7%, 96% 100%, 0 92%); }
+.parcours b { display: block; line-height: 1.15; }
+.parcours span { display: block; color: var(--gris); font-size: .86rem; }
+.regles { display: grid; gap: 10px; margin-top: 6px; padding-top: 20px; border-top: 1px solid var(--ligne); color: var(--gris); font-size: .95rem; }
 .regles li { display: flex; gap: 12px; align-items: baseline; }
 .regles li::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--orange); rotate: 45deg; translate: 0 -2px; }
 
 /* ---------- Le duel ---------- */
+.ecran-duel { gap: 12px; }
 .duel-tete { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.ecran-duel .duel-compteur { font-size: clamp(1.6rem, 5vw, 2.6rem); }
+.ecran-duel .duel-compteur { font-size: clamp(1.45rem, 4.4vw, 2.3rem); }
 .duel-points { display: flex; gap: 8px; }
-.duel-points span { width: 34px; height: 6px; border-radius: 3px; background: var(--ligne); transition: background .3s; }
+.duel-points span { width: 30px; height: 6px; border-radius: 3px; background: var(--ligne); transition: background .3s; }
 .duel-points .fait { background: var(--orange); }
 .duel-points .actuel { background: var(--blanc); }
-.consigne { color: var(--gris); min-height: 1.5em; }
 
-.sons { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: clamp(12px, 2vw, 24px); }
-.contre { align-self: center; font-size: clamp(2rem, 4vw, 3.2rem); color: var(--ligne); }
+/* La scène : une rampe en haut, le bord de scène en bas, deux postes face à face */
+.plateau { container-type: size; position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(6px, 2vw, 32px); height: clamp(330px, 54svh, 580px); padding-top: 18px; }
+.plateau.nouveau { animation: monte .45s var(--sortie) both; }
+.plateau::before { content: ""; position: absolute; inset: 0 -6px auto; height: 8px; border-radius: 2px; background: repeating-linear-gradient(90deg, #352c27 0 16px, #1c1714 16px 20px); }
+.plateau::after { content: ""; position: absolute; left: -6px; right: -6px; bottom: 50px; height: 1px; background: linear-gradient(90deg, transparent, #51453c 10%, #51453c 90%, transparent); }
 
-.son { position: relative; display: grid; gap: 14px; align-content: start; padding: 18px; border-radius: 8px; background: var(--bitume); border: 1px solid var(--ligne); transition: border-color .25s, opacity .3s, transform .3s var(--sortie); --progres: 0; }
-.son.joue { border-color: var(--orange); }
-.son-ecoute { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; min-height: 120px; padding: 18px 20px; border: 0; border-radius: 6px; background: var(--bitume-2); color: var(--blanc); font: inherit; cursor: pointer; text-align: left; overflow: hidden; }
-.son-ecoute::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(255 106 43 / .18) calc(var(--progres) * 100%), transparent 0); transition: background .2s linear; }
-.son-numero { position: relative; font-size: clamp(4.5rem, 12vw, 7rem); line-height: .8; color: var(--blanc); }
-.son.joue .son-numero { color: var(--orange); }
-.son-icone { position: relative; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--orange); color: var(--encre); justify-self: center; transition: transform .2s var(--sortie); }
-.son-ecoute:hover .son-icone { transform: scale(1.06); }
-.son-icone svg { width: 24px; height: 24px; fill: currentColor; }
-.son-icone .pause, .son.joue .son-icone .lecture { display: none; }
-.son.joue .son-icone .pause { display: block; }
-.son.joue .son-icone { animation: bat .55s ease-in-out infinite alternate; }
-.son-temps { position: relative; color: var(--gris); font-size: 1rem; }
+.poste { position: relative; --niveau: 0; --part: 0; --progres: 0; }
+.poste::before { content: ""; position: absolute; z-index: 3; top: -12px; left: 50%; width: 30px; height: 15px; translate: -50% 0; border-radius: 3px 3px 9px 9px; background: #2b231f; box-shadow: 0 0 0 1px #3f352e inset, 0 6px 24px rgb(255 200 150 / calc(.08 + .85 * var(--niveau))); }
+.faisceau { position: absolute; z-index: 0; inset: 2px 0 50px; clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgb(255 243 232 / .64), rgb(255 160 100 / .22) 52%, rgb(255 106 43 / 0)); opacity: calc(.07 + .93 * var(--niveau)); transform-origin: 50% 0; transform: scaleX(calc(.88 + .16 * var(--niveau))); pointer-events: none; }
+.flaque { position: absolute; z-index: 0; left: -6%; right: -6%; bottom: 26px; height: 50px; background: radial-gradient(50% 50% at 50% 50%, rgb(255 216 184 / .62), rgb(255 106 43 / .14) 58%, transparent 74%); opacity: calc(.05 + .95 * var(--niveau)); pointer-events: none; }
+/* Sans analyse du son (navigateur sans Web Audio), le faisceau respire au lieu de battre */
+.poste.sans-analyse.joue .faisceau, .poste.sans-analyse.joue .flaque { animation: respire .9s ease-in-out infinite alternate; }
 
-/* L'onde de la vitrine, remplie au fil de l'écoute */
-.son-barre { height: 34px; background: linear-gradient(90deg, var(--orange) calc(var(--progres) * 100%), rgb(255 255 255 / .22) 0); -webkit-mask: var(--onde) left center / 96px 34px repeat-x; mask: var(--onde) left center / 96px 34px repeat-x; }
-.duels { --onde: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='34'%3E%3Cpath d='M2 12v10M8 6v22M14 10v14M20 2v30M26 9v16M32 13v8M38 5v24M44 1v32M50 8v18M56 12v10M62 4v26M68 10v14M74 14v6M80 7v20M86 3v28M92 11v12' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+/* Toute la colonne écoute : la cible fait la taille du faisceau */
+.poste-ecoute { position: absolute; z-index: 1; inset: 0; display: grid; grid-template-rows: 1fr auto auto; justify-items: center; gap: 6px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.poste-ecoute:focus-visible { outline: 3px solid var(--blanc); outline-offset: -3px; border-radius: 6px; }
+.lecture-icone { align-self: end; margin-bottom: 22px; width: 66px; height: 66px; display: grid; place-items: center; border-radius: 50%; background: var(--orange); color: var(--encre); transform: scale(calc(1 + .1 * var(--niveau))); transition: background .2s, width .3s var(--sortie), height .3s var(--sortie), margin .3s var(--sortie); }
+.lecture-icone svg { width: 26px; height: 26px; fill: currentColor; }
+.lecture-icone .pause, .poste.joue .lecture-icone .lecture { display: none; }
+.poste.joue .lecture-icone .pause { display: block; }
+.poste.joue .lecture-icone { background: var(--blanc); }
+@media (hover: hover) { .poste-ecoute:hover .lecture-icone { background: var(--orange-vif); } .poste.joue .poste-ecoute:hover .lecture-icone { background: var(--blanc); } }
 
-.son-choix { width: 100%; }
+/* Le ruban adhésif au sol : la place de chaque son sur la scène */
+.marque { display: grid; place-items: center; min-width: 70px; height: 38px; padding: 2px 16px 0; background: var(--orange); color: var(--encre); font-size: 2rem; line-height: 1; rotate: -2.5deg; clip-path: polygon(3% 0, 100% 5%, 97% 100%, 0 93%); }
+.poste[data-cote="b"] .marque { rotate: 2deg; clip-path: polygon(0 6%, 97% 0, 100% 94%, 4% 100%); }
+.ecoute-bas { display: flex; align-items: center; gap: 8px; width: min(100%, 170px); height: 20px; }
+.jauge { position: relative; flex: 1; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .14); }
+.jauge-plein { position: absolute; inset: 0 auto 0 0; width: calc(var(--progres) * 100%); border-radius: inherit; background: var(--orange); }
+.jauge-seuil { position: absolute; top: -4px; bottom: -4px; left: calc(8 / 15 * 100%); width: 2px; border-radius: 1px; background: var(--blanc); opacity: .75; }
+.poste.pret .jauge-seuil { background: var(--orange); opacity: 1; }
+.poste-temps { width: 3.2ch; font-size: .86rem; color: var(--gris); text-align: right; }
 
-/* ---------- Le dévoilement : les projecteurs s'allument ---------- */
-.son-identite { display: grid; grid-template-columns: 72px 1fr; gap: 6px 14px; align-items: center; }
-.son-identite img { width: 72px; height: 72px; border-radius: 4px; grid-row: span 2; }
-.son-qui { display: grid; gap: 2px; }
-.son-nom { font-size: 1.35rem; line-height: 1.1; }
-.son-lieu { color: var(--gris); font-size: .95rem; }
-.son-liens { display: flex; flex-wrap: wrap; gap: 6px; grid-column: 2; }
-.son-liens a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--ligne); border-radius: 4px; font-size: .9rem; font-weight: 600; }
-.son-liens a:hover { border-color: var(--blanc); }
-.son.devoile .son-identite { animation: projecteurs .9s ease-out both; }
-.son.devoile .son-choix { display: none; }
-.son.gagne { border-color: var(--orange); }
-.son.gagne::after { content: "Ton choix"; position: absolute; top: -12px; right: 16px; padding: 7px 10px 6px; background: var(--orange); color: var(--encre); font-weight: 800; text-transform: uppercase; font-stretch: 62%; font-size: 1.05rem; line-height: 1; rotate: -3deg; animation: colle .5s var(--sortie) both; }
-.son.perd { opacity: .62; }
+/* ---------- Le dévoilement : coupe sèche sur l'un, le projecteur s'embrase sur l'autre ---------- */
+.devoile .faisceau { opacity: max(calc(.07 + .93 * var(--niveau)), calc(.1 + .72 * var(--part))); transition: opacity .6s var(--sortie); }
+.devoile .flaque { opacity: max(calc(.05 + .95 * var(--niveau)), calc(.06 + .8 * var(--part))); transition: opacity .6s var(--sortie); }
+.devoile .poste.choisi .faisceau { animation: embrase .8s ease-out; }
+.devoile .poste.ecarte .faisceau, .devoile .poste.ecarte .flaque { animation: coupe .7s; }
+@keyframes embrase { from { opacity: 1; filter: brightness(2.4); } }
+@keyframes coupe { 0%, 65% { opacity: 0; } }
+/* Après le choix, le bouton rond s'efface : toute la colonne réécoute l'artiste, et le dit au sol. */
+.devoile .lecture-icone { visibility: hidden; }
+.devoile .jauge, .devoile .poste-temps { display: none; }
+.devoile .ecoute-bas { justify-content: center; }
+.devoile .ecoute-bas::after { content: "Toucher pour réécouter"; color: var(--gris); font-size: .8rem; white-space: nowrap; }
+.devoile .poste.joue .ecoute-bas::after { content: "En lecture"; color: var(--blanc); }
 
-/* ---------- L'avis de la foule ---------- */
-.foule { display: grid; gap: 10px; padding: 18px 20px; border-radius: 8px; background: var(--bitume); border-left: 4px solid var(--orange); animation: monte .4s var(--sortie) both; --part: 0; }
-.foule p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-.foule-part { font-size: clamp(2.6rem, 7vw, 4rem); line-height: .9; color: var(--orange); }
-.foule-part:empty { display: none; }
-.foule-jauge { height: 8px; border-radius: 4px; background: var(--ligne); overflow: hidden; }
-.foule-jauge span { display: block; height: 100%; width: calc(var(--part) * 100%); background: var(--orange); transition: width .8s var(--sortie); }
-.foule:has(.foule-part:empty) .foule-jauge { display: none; }
+.poste-devoile { position: absolute; z-index: 2; inset: 6% 2px auto; display: grid; justify-items: center; gap: 6px; text-align: center; pointer-events: none; }
+.poste:not(.montre) .poste-devoile { opacity: 0; }   /* le visage attend le projecteur, jamais avant */
+/* La photo se règle sur la hauteur de la scène (37 % de sa hauteur en largeur) : le nom reste
+   au-dessus du ruban au sol, du petit téléphone à l'écran large. */
+.poste-photo { width: min(74%, 250px, 37cqh); aspect-ratio: 4 / 5; margin: 0 0 4px; overflow: hidden; border-radius: 3px; background: var(--bitume-2); box-shadow: 0 18px 40px rgb(0 0 0 / .55); }
+.poste-photo img { width: 100%; height: 100%; object-fit: cover; }
+.poste.ecarte .poste-photo img { filter: saturate(.5) brightness(.75); }
+.poste-nom { font-size: clamp(1.3rem, 4.3vw, 2.5rem); line-height: .92; max-width: 100%; overflow-wrap: anywhere; }
+.poste-lieu { color: var(--gris); font-size: .86rem; line-height: 1.3; }
+.poste-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.poste-liens:empty { display: none; }
+.poste-liens a { pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--ligne); border-radius: 4px; background: rgb(13 11 10 / .6); font-size: .82rem; font-weight: 600; }
+.poste-liens a:hover { border-color: var(--blanc); }
+.poste.montre .poste-photo { animation: projecteurs .9s ease-out both; }
+.poste.montre .poste-nom { animation: colle .5s var(--sortie) .3s both; }
+.poste.ecarte.montre .poste-photo { animation-delay: .22s; }
+.poste.ecarte.montre .poste-nom { animation-delay: .5s; }
+.poste.choisi::after { content: "Ton choix"; position: absolute; z-index: 4; top: 4px; right: 0; padding: 6px 9px 5px; background: var(--orange); color: var(--encre); font-weight: 900; font-stretch: 62%; text-transform: uppercase; font-size: 1rem; line-height: 1; rotate: 4deg; animation: colle .5s var(--sortie) both; }
+
+/* ---------- Le crossfader, puis le choix ---------- */
+.decision { display: grid; gap: 10px; }
+.crossfader { display: grid; grid-template-columns: 5.4ch 1fr 5.4ch; align-items: center; gap: 8px; }
+.cf-part { font-weight: 800; font-size: 1.05rem; color: var(--gris); text-align: center; transition: color .3s; }
+.devoile .cf-part { color: var(--blanc); }
+.fader { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: grab; touch-action: pan-y; }
+.fader:active { cursor: grabbing; }
+.fader:disabled { cursor: default; }
+.fader:focus-visible { outline: 3px solid var(--blanc); outline-offset: 2px; border-radius: 4px; }
+.fader::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, transparent calc(50% - 1px), rgb(255 255 255 / .35) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)), #1e1916; box-shadow: inset 0 1px 3px rgb(0 0 0 / .7), 0 0 0 1px #3b332d; }
+.fader::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, transparent calc(50% - 1px), rgb(255 255 255 / .35) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)), #1e1916; box-shadow: inset 0 1px 3px rgb(0 0 0 / .7), 0 0 0 1px #3b332d; }
+.fader::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 40px; margin-top: -16px; border: 0; border-radius: 4px; background: linear-gradient(90deg, transparent 44%, #1b1512 44% 56%, transparent 56%), linear-gradient(180deg, #f6efe9, #b9ada2); box-shadow: 0 3px 8px rgb(0 0 0 / .55), inset 0 -2px 0 rgb(0 0 0 / .18); }
+.fader::-moz-range-thumb { width: 28px; height: 40px; border: 0; border-radius: 4px; background: linear-gradient(90deg, transparent 44%, #1b1512 44% 56%, transparent 56%), linear-gradient(180deg, #f6efe9, #b9ada2); box-shadow: 0 3px 8px rgb(0 0 0 / .55), inset 0 -2px 0 rgb(0 0 0 / .18); }
+.devoile .fader::-webkit-slider-thumb { background: linear-gradient(90deg, transparent 44%, var(--encre) 44% 56%, transparent 56%), var(--orange); }
+.devoile .fader::-moz-range-thumb { background: linear-gradient(90deg, transparent 44%, var(--encre) 44% 56%, transparent 56%), var(--orange); }
+
+.consigne { min-height: 1.5em; color: var(--gris); text-align: center; text-wrap: balance; }
+.devoile .consigne { color: var(--blanc); font-size: 1.05rem; }
+.consigne b { color: var(--orange); }
+.duel-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.son-choix { width: 100%; min-height: 56px; padding: 0 12px; border: 2px solid var(--ligne); background: transparent; color: var(--gris); }
+.son-choix:not(:disabled) { border-color: var(--orange); background: var(--orange); color: var(--encre); animation: claque .35s var(--sortie); }
+@media (hover: hover) { .son-choix:not(:disabled):hover { background: var(--orange-vif); border-color: var(--orange-vif); } }
 
 /* ---------- La voix ---------- */
-.ecran-vote { justify-items: start; }
-.vote-photo { width: min(320px, 70vw); height: auto; aspect-ratio: 4 / 5; border-radius: 6px; animation: projecteurs 1s ease-out both; }
+.ecran-vote { justify-items: center; text-align: center; gap: 14px; max-width: 640px; margin-inline: auto; }
+.vote-scene { position: relative; isolation: isolate; display: grid; justify-items: center; width: 100%; padding-top: 14px; }
+.vote-scene .faisceau { inset: 0 6% 4%; opacity: .95; transform: none; animation: embrase 1.1s ease-out both; }
+.vote-photo { position: relative; z-index: 1; width: auto; height: min(34svh, 360px); aspect-ratio: 4 / 5; border-radius: 4px; box-shadow: 0 24px 60px rgb(0 0 0 / .6); animation: projecteurs 1s ease-out both; }
+.vote-nom { font-size: clamp(3rem, 12vw, 6rem); }
+.portes { max-width: 40ch; padding: 10px 14px; border-left: 3px solid var(--orange); background: var(--bitume); color: var(--blanc); text-align: left; font-size: .98rem; animation: monte .5s var(--sortie) .35s both; }
 
-/* ---------- Le résultat du jour ---------- */
-.ligne { font-size: clamp(1.1rem, 3.6vw, 1.5rem); padding: 16px 20px; border: 1px dashed var(--ligne); border-radius: 6px; background: var(--bitume); word-break: break-word; }
+/* ---------- Le résultat : la carte, la ligne du jour, la facture de données ---------- */
+.fin-corps { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(20px, 5vw, 64px); }
+.fin-texte { display: grid; gap: 16px; justify-items: start; }
+.carte { width: clamp(150px, 26vw, 270px); margin: 0; rotate: -3deg; animation: pose .6s var(--sortie) both; }
+.carte img { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 8px; box-shadow: 0 26px 60px rgb(0 0 0 / .6), 0 0 0 1px rgb(255 255 255 / .08); }
+.ligne-jour { font-size: clamp(1.05rem, 3.4vw, 1.35rem); padding: 14px 18px; border: 1px dashed var(--ligne); border-radius: 6px; background: var(--bitume); overflow-wrap: anywhere; }
+.facture { color: var(--gris); font-size: .92rem; max-width: 52ch; }
+.facture b { color: var(--blanc); }
 
-/* ---------- Les deux classements ---------- */
+/* ---------- Les deux classements, côte à côte, jamais mélangés ---------- */
 .classements { margin-top: clamp(48px, 8vw, 96px); display: grid; gap: 20px; }
 .classements h2 { font-size: clamp(2.6rem, 7vw, 4.6rem); }
 .tableaux { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -96,23 +169,37 @@
 .tableau li .mesure { color: var(--gris); font-size: .9rem; text-align: right; }
 .tableau li.toi b { color: var(--orange); }
 
-/* ---------- Démo : jamais confondue avec le vrai ---------- */
-.badge-demo { display: none; }
-.duels.demo .badge-demo { display: block; position: fixed; z-index: 40; top: 76px; right: 12px; padding: 6px 10px 5px; background: var(--blanc); color: var(--noir); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; rotate: 3deg; }
-
 /* ---------- Téléphone ---------- */
-@media (max-width: 760px) {
-  .sons { grid-template-columns: 1fr; }
-  .contre { justify-self: center; margin-block: -6px; font-size: 1.6rem; }
-  .son-ecoute { min-height: 96px; padding: 14px 16px; }
-  .son-icone { width: 52px; height: 52px; }
+@media (max-width: 640px) {
+  .ecran h1 { font-size: clamp(2.5rem, 12.5vw, 4rem); }
+  .plateau { height: clamp(310px, 52svh, 460px); }
+  .lecture-icone { width: 58px; height: 58px; margin-bottom: 18px; }
+  /* Sur téléphone, la carte puis son bouton de partage d'abord : la récompense et le geste tiennent
+     dans le premier écran ; le reste suit. */
+  .fin-corps { grid-template-columns: 1fr; gap: 14px; }
+  .fin-texte, .fin-texte .actions { display: contents; }
+  .carte { order: 1; justify-self: center; width: min(46vw, 200px); }
+  [data-partager] { order: 2; }
+  .fin-texte h1 { order: 3; }
+  .fin-texte .intro { order: 4; }
+  .ligne-jour { order: 5; }
+  [data-whatsapp] { order: 6; }
+  [data-rejouer] { order: 7; }
+  .facture { order: 8; }
   .tableaux { grid-template-columns: 1fr; }
-  .duels { padding-bottom: 140px; }
-  .duels.demo .badge-demo { top: 70px; }
+}
+/* Petits téléphones (640 px de haut) : la scène rétrécit pour que les deux boutons tiennent sous le pouce. */
+@media (max-height: 700px) {
+  .plateau { height: clamp(250px, 45svh, 400px); }
+  .lecture-icone { width: 52px; height: 52px; margin-bottom: 14px; }
+  .ecran-duel { gap: 8px; }
 }
 
-/* ---------- Mouvement réduit : tout reste lisible, rien ne bouge ---------- */
+/* ---------- Mouvement réduit : tout reste lisible, rien ne bat ni ne glisse ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .ecran, .son.devoile .son-identite, .son.gagne::after, .foule, .vote-photo, .son.joue .son-icone { animation: none; }
-  .foule-jauge span, .son-ecoute::before { transition: none; }
+  .ecran, .portes, .lumieres span, .poste.montre .poste-photo, .poste.montre .poste-nom, .poste.choisi::after,
+  .devoile .faisceau, .devoile .flaque, .son-choix:not(:disabled), .vote-scene .faisceau, .vote-photo, .carte,
+  .poste.sans-analyse.joue .faisceau, .poste.sans-analyse.joue .flaque { animation: none; }
+  .devoile .faisceau, .devoile .flaque, .lecture-icone, .duel-points span { transition: none; }
+  .lecture-icone { transform: none; }
 }
